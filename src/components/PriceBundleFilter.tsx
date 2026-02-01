@@ -10,34 +10,30 @@ const bundles = [
         name: 'Sweet Start',
         priceRange: 'Under ₹500',
         icon: Tag,
-        badge: 'Budget Friendly',
         color: 'emerald',
         gradient: 'from-emerald-400 to-teal-500',
     },
     {
         id: 'popular',
         name: 'Love Express',
-        priceRange: '₹500 - ₹1,000',
+        priceRange: '₹500 - ₹1K',
         icon: Star,
-        badge: 'Popular Choice',
         color: 'blue',
         gradient: 'from-blue-400 to-indigo-500',
     },
     {
         id: 'premium',
-        name: 'Premium Romance',
-        priceRange: '₹1,000 - ₹2,000',
+        name: 'Premium',
+        priceRange: '₹1K - ₹2K',
         icon: Crown,
-        badge: 'Best Value',
         color: 'purple',
         gradient: 'from-purple-400 to-pink-500',
     },
     {
         id: 'luxury',
-        name: 'Ultimate Love',
-        priceRange: '₹2,000+',
+        name: 'Luxury',
+        priceRange: '₹2K+',
         icon: Gem,
-        badge: 'Luxury',
         color: 'rose',
         gradient: 'from-rose-400 to-red-500',
     },
@@ -52,27 +48,27 @@ export function PriceBundleFilter() {
     }
 
     return (
-        <section className="py-12 px-4">
+        <section className="py-6 md:py-12 px-4">
             <div className="container mx-auto max-w-6xl">
-                {/* Header */}
-                <div className="text-center mb-8">
-                    <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+                {/* Header - Smaller on mobile */}
+                <div className="text-center mb-4 md:mb-8">
+                    <h2 className="text-lg md:text-3xl font-bold text-gray-900 mb-1 md:mb-2">
                         Shop by Budget
                     </h2>
-                    <p className="text-gray-600">
+                    <p className="text-gray-600 text-xs md:text-base hidden md:block">
                         Perfect gifts for every budget
                     </p>
                 </div>
 
-                {/* Bundle Cards */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {/* Bundle Cards - Single Row on Mobile (4 columns) */}
+                <div className="grid grid-cols-4 gap-2 md:gap-4">
                     {bundles.map((bundle) => {
                         const Icon = bundle.icon;
                         return (
                             <Link
                                 key={bundle.id}
                                 href={`/collection/valentines?bundle=${bundle.id}`}
-                                className="group relative overflow-hidden rounded-2xl p-6 text-white transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+                                className="group relative overflow-hidden rounded-xl md:rounded-2xl p-2 md:p-6 text-white transition-all duration-300 hover:scale-105 hover:shadow-2xl"
                             >
                                 {/* Gradient Background */}
                                 <div className={`absolute inset-0 bg-gradient-to-br ${bundle.gradient}`} />
@@ -83,20 +79,15 @@ export function PriceBundleFilter() {
                                 </div>
 
                                 {/* Content */}
-                                <div className="relative z-10">
-                                    {/* Badge */}
-                                    <span className="inline-block px-2 py-0.5 bg-white/20 backdrop-blur-sm rounded-full text-xs font-medium mb-3">
-                                        {bundle.badge}
-                                    </span>
-
-                                    {/* Icon */}
-                                    <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                        <Icon className="w-6 h-6" />
+                                <div className="relative z-10 text-center">
+                                    {/* Icon - Smaller on mobile */}
+                                    <div className="w-8 h-8 md:w-12 md:h-12 bg-white/20 rounded-lg md:rounded-xl flex items-center justify-center mx-auto mb-1 md:mb-4 group-hover:scale-110 transition-transform">
+                                        <Icon className="w-4 h-4 md:w-6 md:h-6" />
                                     </div>
 
-                                    {/* Text */}
-                                    <h3 className="text-lg font-bold mb-1">{bundle.name}</h3>
-                                    <p className="text-white/80 text-sm">{bundle.priceRange}</p>
+                                    {/* Text - Compact on mobile */}
+                                    <h3 className="text-[10px] md:text-lg font-bold mb-0.5 md:mb-1 leading-tight">{bundle.name}</h3>
+                                    <p className="text-white/80 text-[9px] md:text-sm">{bundle.priceRange}</p>
                                 </div>
                             </Link>
                         );

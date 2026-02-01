@@ -69,14 +69,14 @@ export function ValentineCategoryGrid() {
                             href={`/collection/valentines?for=${category.id}`}
                             className={`group relative ${category.bgGradient} rounded-2xl p-3 md:p-6 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border-2 ${category.borderColor} ${category.hoverBorder} overflow-hidden`}
                         >
-                            {/* Premium Sketch Icon */}
-                            <div className="w-16 h-16 md:w-24 md:h-24 mx-auto mb-2 md:mb-4 relative overflow-hidden rounded-xl group-hover:scale-105 transition-all duration-300">
+                            {/* Cartoon Icon */}
+                            <div className="w-14 h-14 md:w-20 md:h-20 mx-auto mb-2 md:mb-4 relative overflow-hidden rounded-xl group-hover:scale-110 transition-all duration-300">
                                 <Image
                                     src={category.image}
                                     alt={category.name}
                                     fill
-                                    className="object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-300"
-                                    sizes="(max-width: 768px) 64px, 96px"
+                                    className="object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-300"
+                                    sizes="(max-width: 768px) 56px, 80px"
                                 />
                             </div>
 
