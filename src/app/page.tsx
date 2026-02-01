@@ -3,11 +3,15 @@ import { BentoGrid } from '@/components/BentoGrid';
 import { CategoryShowcase } from '@/components/CategoryShowcase';
 import { ProductionShowcase } from '@/components/ProductionShowcase';
 import { EventPicks } from '@/components/EventPicks';
+import { ValentineCategoryGrid } from '@/components/ValentineCategoryGrid';
+import { PriceBundleFilter } from '@/components/PriceBundleFilter';
 
 export default function Home() {
     return (
         <main>
             <Hero />
+            <ValentineCategoryGrid />
+            <PriceBundleFilter />
             <EventPicks />
             <BentoGrid />
             <div id="collection">
@@ -17,4 +21,3 @@ export default function Home() {
         </main>
     );
 }
-

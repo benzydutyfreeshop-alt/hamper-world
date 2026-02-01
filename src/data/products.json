@@ -15,6 +15,7 @@
       }
     ],
     "collectionTag": "Modern",
+    "valentineCategory": "her",
     "description": "Premium transparent acrylic box with gold accents. Perfect for colorful macaroons, flowers, and cosmetics.",
     "imageUrl": "/images/products/acrylic/1.png",
     "notes": {
@@ -34,6 +35,7 @@
       }
     ],
     "collectionTag": "Love",
+    "valentineCategory": "couples",
     "description": "A stunning acrylic cube with personalized name deal, filled with chocolates and a teddy.",
     "imageUrl": "/images/products/acrylic/2.png",
     "notes": {
@@ -53,6 +55,7 @@
       }
     ],
     "collectionTag": "Modern",
+    "valentineCategory": "her",
     "description": "High-clarity acrylic box showcasing a vibrant arrangement of eternal roses.",
     "imageUrl": "/images/products/acrylic/3.png",
     "notes": {
@@ -77,6 +80,7 @@
       }
     ],
     "collectionTag": "Classic",
+    "valentineCategory": "him",
     "description": "Handcrafted wooden crate with a rustic finish. Ideal for organic goodies, coffee jars, and dry fruits.",
     "imageUrl": "/images/products/wooden/1.png",
     "notes": {
@@ -96,6 +100,7 @@
       }
     ],
     "collectionTag": "Classic",
+    "valentineCategory": "couples",
     "description": "Elegant wooden tray hamper filled with cheese, crackers, and sparkling juice.",
     "imageUrl": "/images/products/wooden/2.png",
     "notes": {
@@ -115,6 +120,7 @@
       }
     ],
     "collectionTag": "Vintage",
+    "valentineCategory": "him",
     "description": "A classic wooden box with brass latch, perfect for keepsakes and premium tea collections.",
     "imageUrl": "/images/products/wooden/3.png",
     "notes": {
@@ -134,6 +140,7 @@
       }
     ],
     "collectionTag": "Luxury",
+    "valentineCategory": "her",
     "description": "Elegant gold metal wire basket. A sophisticated choice for spa kits, candles, and premium chocolates.",
     "imageUrl": "/images/products/metal/1.png",
     "notes": {
@@ -153,6 +160,7 @@
       }
     ],
     "collectionTag": "Luxury",
+    "valentineCategory": "her",
     "description": "Modern rose gold metal basket filled with rejuvenating face masks and bath bombs.",
     "imageUrl": "/images/products/metal/2.png",
     "notes": {
@@ -172,6 +180,7 @@
       }
     ],
     "collectionTag": "Modern",
+    "valentineCategory": "kids",
     "description": "Intricate silver metal basket, perfect for small cosmetic gifts and trinkets.",
     "imageUrl": "/images/products/metal/3.png",
     "notes": {
