@@ -11,8 +11,8 @@ export default function Home() {
         <main>
             <Hero />
             <ValentineCategoryGrid />
-            <PriceBundleFilter />
             <EventPicks />
+            <PriceBundleFilter />
             <BentoGrid />
             <div id="collection">
                 <CategoryShowcase />

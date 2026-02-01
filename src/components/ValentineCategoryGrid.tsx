@@ -1,45 +1,36 @@
 'use client';
 
-import { Heart, User, Baby, Users } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useEventSafe } from '@/context/EventContext';
 
 const categories = [
     {
         id: 'him',
         name: 'For Him',
-        icon: User,
+        image: '/images/icons/for-him.png',
         description: 'Gifts he\'ll love',
-        gradient: 'from-blue-500 to-indigo-600',
-        bgColor: 'bg-blue-50',
-        iconColor: 'text-blue-600',
+        bgGradient: 'bg-gradient-to-br from-blue-50 to-indigo-100',
+        borderColor: 'border-blue-200',
+        hoverBorder: 'hover:border-blue-400',
     },
     {
         id: 'her',
         name: 'For Her',
-        icon: Heart,
+        image: '/images/icons/for-her.png',
         description: 'Make her smile',
-        gradient: 'from-pink-500 to-rose-600',
-        bgColor: 'bg-pink-50',
-        iconColor: 'text-pink-600',
-    },
-    {
-        id: 'kids',
-        name: 'For Kids',
-        icon: Baby,
-        description: 'Little surprises',
-        gradient: 'from-amber-400 to-orange-500',
-        bgColor: 'bg-amber-50',
-        iconColor: 'text-amber-600',
+        bgGradient: 'bg-gradient-to-br from-pink-50 to-rose-100',
+        borderColor: 'border-pink-200',
+        hoverBorder: 'hover:border-pink-400',
     },
     {
         id: 'couples',
         name: 'Couples',
-        icon: Users,
+        image: '/images/icons/couples.png',
         description: 'Perfect pairs',
-        gradient: 'from-rose-500 to-red-600',
-        bgColor: 'bg-rose-50',
-        iconColor: 'text-rose-600',
+        bgGradient: 'bg-gradient-to-br from-rose-50 to-red-100',
+        borderColor: 'border-rose-200',
+        hoverBorder: 'hover:border-rose-400',
     },
 ];
 
@@ -52,62 +43,57 @@ export function ValentineCategoryGrid() {
     }
 
     return (
-        <section className="py-12 px-4 bg-gradient-to-b from-pink-50 to-white">
-            <div className="container mx-auto max-w-6xl">
+        <section className="py-10 px-4 bg-gradient-to-b from-pink-50/50 to-white">
+            <div className="container mx-auto max-w-4xl">
                 {/* Header */}
-                <div className="text-center mb-10">
-                    <span className="inline-block px-4 py-1 bg-pink-100 text-pink-600 rounded-full text-sm font-medium mb-3">
-                        💝 Valentine's Special
+                <div className="text-center mb-8">
+                    <span className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-gradient-to-r from-pink-100 to-rose-100 text-pink-600 rounded-full text-sm font-medium mb-3 shadow-sm">
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                        Valentine&apos;s Special
                     </span>
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+                    <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
                         Find the Perfect Gift
                     </h2>
-                    <p className="text-gray-600 max-w-md mx-auto">
+                    <p className="text-gray-600 text-sm md:text-base">
                         Curated hampers for everyone you love
                     </p>
                 </div>
 
-                {/* Category Grid */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-                    {categories.map((category) => {
-                        const Icon = category.icon;
-                        return (
-                            <Link
-                                key={category.id}
-                                href={`/collection/valentines?for=${category.id}`}
-                                className="group relative bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100"
-                            >
-                                {/* Icon Container */}
-                                <div className={`w-16 h-16 ${category.bgColor} rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                                    <Icon className={`w-8 h-8 ${category.iconColor}`} strokeWidth={1.5} />
-                                </div>
+                {/* Category Grid - Single Row */}
+                <div className="grid grid-cols-3 gap-3 md:gap-6">
+                    {categories.map((category) => (
+                        <Link
+                            key={category.id}
+                            href={`/collection/valentines?for=${category.id}`}
+                            className={`group relative ${category.bgGradient} rounded-2xl p-3 md:p-6 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border-2 ${category.borderColor} ${category.hoverBorder} overflow-hidden`}
+                        >
+                            {/* Premium Sketch Icon */}
+                            <div className="w-16 h-16 md:w-24 md:h-24 mx-auto mb-2 md:mb-4 relative overflow-hidden rounded-xl group-hover:scale-105 transition-all duration-300">
+                                <Image
+                                    src={category.image}
+                                    alt={category.name}
+                                    fill
+                                    className="object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-300"
+                                    sizes="(max-width: 768px) 64px, 96px"
+                                />
+                            </div>
 
-                                {/* Text */}
-                                <h3 className="text-lg font-semibold text-gray-900 text-center mb-1">
-                                    {category.name}
-                                </h3>
-                                <p className="text-sm text-gray-500 text-center">
-                                    {category.description}
-                                </p>
+                            {/* Text */}
+                            <h3 className="text-xs md:text-lg font-semibold text-gray-900 text-center mb-0.5 md:mb-1">
+                                {category.name}
+                            </h3>
+                            <p className="text-xs md:text-sm text-gray-500 text-center hidden md:block">
+                                {category.description}
+                            </p>
 
-                                {/* Hover Gradient Overlay */}
-                                <div className={`absolute inset-0 bg-gradient-to-br ${category.gradient} opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-300`} />
-
-                                {/* Arrow indicator */}
-                                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <span className="text-gray-400">→</span>
-                                </div>
-                            </Link>
-                        );
-                    })}
-                </div>
-
-                {/* "This for you love" Badge Preview */}
-                <div className="mt-10 text-center">
-                    <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-full shadow-lg">
-                        <Heart className="w-4 h-4 fill-current" />
-                        <span className="font-medium">Add "This for you love" badge to any gift!</span>
-                    </div>
+                            {/* Shine Effect on Hover */}
+                            <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
+                                <div className="absolute -inset-full bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12 opacity-0 group-hover:opacity-100 group-hover:translate-x-full transition-all duration-700" />
+                            </div>
+                        </Link>
+                    ))}
                 </div>
             </div>
         </section>
