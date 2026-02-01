@@ -93,15 +93,27 @@ export default function AdminPage() {
     const saveEvents = async (updatedConfig: EventConfig) => {
         setSaveStatus('saving');
         try {
-            await fetch('/api/events', {
+            const response = await fetch('/api/events', {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(updatedConfig),
             });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                console.error('Save failed:', result);
+                alert(`Save failed: ${result.error || 'Unknown error'}`);
+                setSaveStatus('error');
+                return;
+            }
+
             setEventConfig(updatedConfig);
             setSaveStatus('saved');
             setTimeout(() => setSaveStatus('idle'), 2000);
-        } catch {
+        } catch (error) {
+            console.error('Save error:', error);
+            alert('Failed to save events. Check console for details.');
             setSaveStatus('error');
         }
     };
@@ -542,8 +554,8 @@ export default function AdminPage() {
                                                 <button
                                                     onClick={() => toggleEventActive(event.id)}
                                                     className={`p-2 rounded-lg transition-colors ${event.isActive
-                                                            ? 'bg-green-100 text-green-700 hover:bg-green-200'
-                                                            : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                                                        ? 'bg-green-100 text-green-700 hover:bg-green-200'
+                                                        : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
                                                         }`}
                                                     title={event.isActive ? 'Deactivate' : 'Activate'}
                                                 >
