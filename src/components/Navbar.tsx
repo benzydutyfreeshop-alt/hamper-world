@@ -19,13 +19,20 @@ export function Navbar() {
     };
 
     return (
-        <nav className="sticky top-0 z-50 w-full border-b border-brand-primary/10 bg-white/80 backdrop-blur-md">
+        <nav className="sticky top-0 z-50 w-full border-b border-brand-border/70 bg-white/95 backdrop-blur-md">
             <div className="container mx-auto px-4 md:px-6">
                 <div className="flex h-20 items-center justify-between">
 
                     <Link href="/" className="flex items-center gap-3 group">
-                        <div className="relative flex items-center justify-center w-12 h-12 bg-white rounded-xl shadow-sm border border-brand-primary/5 transition-all duration-300 group-hover:shadow-md group-hover:-translate-y-0.5">
-                            <span className="font-serif text-2xl text-brand-primary">H</span>
+                        <div className="relative flex items-center justify-center w-12 h-12 bg-white rounded-full overflow-hidden shadow-sm border border-brand-accent/20 transition-all duration-300 group-hover:shadow-md group-hover:-translate-y-0.5">
+                            <Image
+                                src="/images/logo.png"
+                                alt="Hamper World Logo"
+                                fill
+                                sizes="48px"
+                                className="object-contain p-0.5"
+                                priority
+                            />
                         </div>
                         <div className="flex flex-col">
                             <span className="text-xl font-serif font-bold tracking-widest text-brand-primary hidden sm:block group-hover:text-brand-accent transition-colors">
@@ -38,10 +45,11 @@ export function Navbar() {
                     </Link>
 
                     {/* Desktop Nav */}
-                    <div className="hidden md:flex gap-8 items-center text-sm font-medium text-brand-primary/80">
+                    <div className="hidden md:flex gap-7 items-center text-sm font-medium text-neutral-700">
                         <Link href="/" className="hover:text-brand-primary transition-colors">Home</Link>
-                        <Link href="/#collection" className="hover:text-brand-primary transition-colors">Collection</Link>
-                        <Link href="/about" className="hover:text-brand-primary transition-colors">About</Link>
+                        <Link href="/rentals" className="hover:text-brand-primary transition-colors">Rentals</Link>
+                        <Link href="/workshop" className="hover:text-brand-primary transition-colors">Workshop</Link>
+                        <Link href="/collection/all" className="hover:text-brand-primary transition-colors">Catalog</Link>
                         <Link href="/contact" className="hover:text-brand-primary transition-colors">Contact</Link>
                     </div>
 
@@ -92,28 +100,42 @@ export function Navbar() {
                     </div>
                     <Link
                         href="/"
-                        className="px-6 py-3 text-brand-primary hover:bg-gray-50 font-medium"
+                        className="px-6 py-3 text-neutral-800 hover:bg-brand-soft font-medium"
                         onClick={() => setIsMobileMenuOpen(false)}
                     >
                         Home
                     </Link>
                     <Link
-                        href="/#collection"
-                        className="px-6 py-3 text-brand-primary hover:bg-gray-50 font-medium"
+                        href="/rentals"
+                        className="px-6 py-3 text-neutral-800 hover:bg-brand-soft font-medium"
                         onClick={() => setIsMobileMenuOpen(false)}
                     >
-                        Collection
+                        Event Rentals
+                    </Link>
+                    <Link
+                        href="/workshop"
+                        className="px-6 py-3 text-neutral-800 hover:bg-brand-soft font-medium"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                        Hamper Workshop
+                    </Link>
+                    <Link
+                        href="/collection/all"
+                        className="px-6 py-3 text-neutral-800 hover:bg-brand-soft font-medium"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                        Full Catalog
                     </Link>
                     <Link
                         href="/about"
-                        className="px-6 py-3 text-brand-primary hover:bg-gray-50 font-medium"
+                        className="px-6 py-3 text-neutral-800 hover:bg-brand-soft font-medium"
                         onClick={() => setIsMobileMenuOpen(false)}
                     >
                         About
                     </Link>
                     <Link
                         href="/contact"
-                        className="px-6 py-3 text-brand-primary hover:bg-gray-50 font-medium"
+                        className="px-6 py-3 text-neutral-800 hover:bg-brand-soft font-medium"
                         onClick={() => setIsMobileMenuOpen(false)}
                     >
                         Contact

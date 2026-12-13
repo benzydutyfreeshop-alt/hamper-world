@@ -14,6 +14,8 @@ const config: Config = {
                     accent: "var(--brand-accent)",
                     light: "var(--brand-light)",
                     dark: "var(--brand-dark)",
+                    soft: "var(--brand-soft)",
+                    border: "var(--brand-border)",
                 },
             },
             fontFamily: {

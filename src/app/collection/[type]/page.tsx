@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useMemo, use } from 'react';
-import { products, Product } from '@/types/products';
+import { Product } from '@/types/products';
+import { useCatalog } from '@/context/CatalogContext';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductListView } from '@/components/ProductListView';
 import { notFound } from 'next/navigation';
@@ -11,6 +12,7 @@ type SortOption = 'name-asc' | 'price-low' | 'price-high';
 
 export default function CollectionPage({ params }: { params: Promise<{ type: string }> }) {
     const { type } = use(params);
+    const { products, categories } = useCatalog();
 
     const getCollectionInfo = (type: string) => {
         switch (type) {
@@ -32,14 +34,41 @@ export default function CollectionPage({ params }: { params: Promise<{ type: str
                     description: 'Sophisticated gold wire baskets for premium spa kits.',
                     filter: (p: Product) => p.variants.some(v => v.category === 'Metal')
                 };
+            case 'rentals':
+                return {
+                    title: 'Event Rentals',
+                    description: 'Curated Bride to Be, Groom to Be, Anniversary, and Birthday event setups & props.',
+                    filter: (p: Product) => p.itemType === 'rental' || p.mainCategory === 'rentals'
+                };
+            case 'korean':
+                return {
+                    title: 'Korean Cute Collection',
+                    description: 'Aesthetic mood lamps, pastel tumblers, plushies, and Korean-style giftable finds.',
+                    filter: (p: Product) => p.mainCategory === 'korean'
+                };
+            case 'cars':
+                return {
+                    title: 'Metal Cars Collection',
+                    description: 'Collector die-cast alloy models in 1:24 and 1:32 scales with detailed finishes.',
+                    filter: (p: Product) => p.mainCategory === 'cars'
+                };
             case 'all':
                 return {
                     title: 'All Collections',
-                    description: 'Discover our full range of handcrafted hampers.',
+                    description: 'Discover our full range of hampers, event rentals, Korean cute items, and metal cars.',
                     filter: () => true
                 };
-            default:
+            default: {
+                const customCat = categories.find(c => c.id === type);
+                if (customCat) {
+                    return {
+                        title: customCat.name,
+                        description: customCat.description || customCat.subtitle,
+                        filter: (p: Product) => p.mainCategory === customCat.id
+                    };
+                }
                 return null;
+            }
         }
     };
 

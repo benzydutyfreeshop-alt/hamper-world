@@ -12,12 +12,13 @@ export default function AboutPage() {
                 </div>
 
                 <div className="container relative z-10 px-4 text-center">
-                    <div className="relative w-28 h-28 mx-auto mb-8 bg-white rounded-3xl p-2 shadow-2xl border border-brand-accent/20 animate-bounce-slow">
+                    <div className="relative w-28 h-28 mx-auto mb-8 bg-white rounded-full overflow-hidden p-1 shadow-2xl border border-brand-accent/20 animate-bounce-slow">
                         <Image
                             src="/images/logo.png"
                             alt="Hamper World Logo"
                             fill
-                            className="object-contain rounded-2xl"
+                            sizes="112px"
+                            className="object-contain rounded-full"
                         />
                     </div>
                     <h1 className="text-5xl md:text-6xl font-serif font-bold text-brand-primary mb-4">

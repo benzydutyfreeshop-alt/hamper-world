@@ -2,7 +2,8 @@
 
 import { useState, useMemo, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { products, Product } from '@/types/products';
+import { Product } from '@/types/products';
+import { useCatalog } from '@/context/CatalogContext';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductListView } from '@/components/ProductListView';
 import { ChevronDown, Grid3x3, List } from 'lucide-react';
@@ -11,6 +12,7 @@ import { SearchBar } from '@/components/SearchBar';
 type SortOption = 'name-asc' | 'price-low' | 'price-high';
 
 function SearchContent() {
+    const { products } = useCatalog();
     const searchParams = useSearchParams();
     const query = searchParams.get('q') || '';
 

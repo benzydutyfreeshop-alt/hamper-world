@@ -90,19 +90,21 @@ export function EventProvider({ children, eventConfig }: { children: ReactNode; 
             // Event is active - apply event theme colors
             document.documentElement.style.setProperty('--brand-primary', currentEvent.theme.primaryColor);
             document.documentElement.style.setProperty('--brand-accent', currentEvent.theme.accentColor);
-            // Keep light and dark consistent, or derive from theme
-            document.documentElement.style.setProperty('--brand-light', currentEvent.theme.lightBg || '#FFF5F8');
+            // Keep page background pure white
+            document.documentElement.style.setProperty('--brand-light', '#FFFFFF');
             document.documentElement.style.setProperty('--brand-dark', currentEvent.theme.primaryColor);
 
             if (currentEvent.theme.bannerBg) {
                 document.documentElement.style.setProperty('--banner-bg', currentEvent.theme.bannerBg);
             }
         } else {
-            // No event - reset to default colors
-            document.documentElement.style.setProperty('--brand-primary', '#043927');
-            document.documentElement.style.setProperty('--brand-accent', '#D4AF37');
-            document.documentElement.style.setProperty('--brand-light', '#F9F9F9');
-            document.documentElement.style.setProperty('--brand-dark', '#022216');
+            // No event - reset to default Warm Gold colors
+            document.documentElement.style.setProperty('--brand-primary', '#8A6619');
+            document.documentElement.style.setProperty('--brand-accent', '#C59B27');
+            document.documentElement.style.setProperty('--brand-light', '#FFFFFF');
+            document.documentElement.style.setProperty('--brand-dark', '#1C1917');
+            document.documentElement.style.setProperty('--brand-soft', '#FAF6EC');
+            document.documentElement.style.setProperty('--brand-border', '#EADEC2');
         }
     }, [currentEvent]);
 
@@ -153,7 +155,7 @@ export function useEventSafe() {
     if (context === undefined) {
         return {
             currentEvent: null,
-            theme: { primaryColor: '#043927', accentColor: '#D4AF37' },
+            theme: { primaryColor: '#8A6619', accentColor: '#C59B27' },
             discountPercent: 0,
             isEventActive: false,
             bannerDismissed: false,

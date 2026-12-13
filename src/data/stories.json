@@ -1,0 +1,95 @@
+{
+  "settings": {
+    "instagramUrl": "https://www.instagram.com/hamper.world_?dmpr=MTliMjNlZXkwZHZrYg==",
+    "instagramLabel": "hamper.world_",
+    "afterSeenMode": "remove",
+    "slideDurationSec": 4
+  },
+  "stories": [
+    {
+      "id": "story-rentals",
+      "title": "Rentals",
+      "coverImage": "/wedding-hamper.png",
+      "ctaLabel": "Explore Event Rentals",
+      "ctaHref": "/rentals",
+      "updatedAt": "2026-12-13T15:00:00Z",
+      "slides": [
+        {
+          "id": "s-r1",
+          "imageUrl": "/wedding-hamper.png",
+          "caption": "Bride to Be Pearl Arch & Neon Backdrop — ₹799/day"
+        },
+        {
+          "id": "s-r2",
+          "imageUrl": "/images/products/special/valentines-roses.png",
+          "caption": "Groom to Be & Anniversary Candlelight Setups"
+        }
+      ]
+    },
+    {
+      "id": "story-hampers",
+      "title": "Hampers",
+      "coverImage": "/images/products/acrylic/1.png",
+      "ctaLabel": "Build in Workshop",
+      "ctaHref": "/workshop",
+      "updatedAt": "2026-12-13T15:00:00Z",
+      "slides": [
+        {
+          "id": "s-h1",
+          "imageUrl": "/images/products/acrylic/1.png",
+          "caption": "Crystal Clear Acrylic Hampers"
+        },
+        {
+          "id": "s-h2",
+          "imageUrl": "/images/products/wooden/1.png",
+          "caption": "Vintage Wooden Crates & Trays"
+        },
+        {
+          "id": "s-h3",
+          "imageUrl": "/images/products/metal/1.png",
+          "caption": "Royal Gold Wire Metal Baskets"
+        }
+      ]
+    },
+    {
+      "id": "story-korean",
+      "title": "Korean Cute",
+      "coverImage": "/images/products/acrylic/2.png",
+      "ctaLabel": "Shop Korean Cute",
+      "ctaHref": "/collection/korean",
+      "updatedAt": "2026-12-13T15:00:00Z",
+      "slides": [
+        {
+          "id": "s-k1",
+          "imageUrl": "/images/products/acrylic/2.png",
+          "caption": "Korean Bunny Mood Lamps & Pastel Tumblers"
+        },
+        {
+          "id": "s-k2",
+          "imageUrl": "/images/products/metal/3.png",
+          "caption": "Mini Bear Keychains & Aesthetic Stationery"
+        }
+      ]
+    },
+    {
+      "id": "story-cars",
+      "title": "Metal Cars",
+      "coverImage": "/images/products/wooden/3.png",
+      "ctaLabel": "View Metal Cars",
+      "ctaHref": "/collection/cars",
+      "updatedAt": "2026-12-13T15:00:00Z",
+      "slides": [
+        {
+          "id": "s-c1",
+          "imageUrl": "/images/products/wooden/3.png",
+          "caption": "1:24 Alloy Supercars — Open Doors, Light & Sound"
+        },
+        {
+          "id": "s-c2",
+          "imageUrl": "/images/products/metal/2.png",
+          "caption": "1:32 Collector Editions in Matte & Metallic Finishes"
+        }
+      ]
+    }
+  ]
+}

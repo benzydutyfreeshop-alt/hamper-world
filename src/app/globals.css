@@ -5,19 +5,21 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 164 86% 12%;
-    /* #043927 */
+    --foreground: 38 69% 32%;
+    /* Warm Gold & Charcoal on Pure White */
     
     /* Default brand colors - these get overridden by event themes */
-    --brand-primary: #043927;
-    --brand-accent: #D4AF37;
-    --brand-light: #F9F9F9;
-    --brand-dark: #022216;
+    --brand-primary: #8A6619;
+    --brand-accent: #C59B27;
+    --brand-light: #FFFFFF;
+    --brand-dark: #1C1917;
+    --brand-soft: #FAF6EC;
+    --brand-border: #EADEC2;
   }
 }
 
 body {
-  @apply bg-brand-light text-brand-primary antialiased;
+  @apply bg-white text-brand-primary antialiased;
 }
 
 h1,

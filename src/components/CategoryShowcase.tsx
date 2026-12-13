@@ -36,7 +36,7 @@ const categories = [
 
 export function CategoryShowcase() {
     return (
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-white">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-16">
                     <h2 className="text-3xl md:text-4xl font-serif font-bold text-brand-primary mb-4">
@@ -47,12 +47,12 @@ export function CategoryShowcase() {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {categories.map((cat) => (
                         <Link
                             href={cat.link}
                             key={cat.id}
-                            className="group relative h-[500px] overflow-hidden rounded-sm shadow-xl hover:shadow-2xl transition-all duration-500"
+                            className="group relative h-[360px] md:h-[420px] overflow-hidden rounded-2xl border border-brand-border shadow-sm hover:shadow-xl transition-all duration-500"
                         >
                             <Image
                                 src={cat.image}

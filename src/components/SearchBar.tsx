@@ -3,11 +3,13 @@
 import { useState, useEffect, useRef } from 'react';
 import { Search, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { products, Product } from '@/types/products';
+import { Product } from '@/types/products';
+import { useCatalog } from '@/context/CatalogContext';
 import Link from 'next/link';
 import Image from 'next/image';
 
 export function SearchBar() {
+    const { products } = useCatalog();
     const [query, setQuery] = useState('');
     const [results, setResults] = useState<Product[]>([]);
     const [isOpen, setIsOpen] = useState(false);

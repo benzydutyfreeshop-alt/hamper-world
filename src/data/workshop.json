@@ -1,0 +1,103 @@
+{
+  "boxes": [
+    {
+      "id": "box-acrylic",
+      "name": "Crystal Acrylic Box",
+      "material": "Acrylic",
+      "subtitle": "Clear modern display with gold trim",
+      "imageUrl": "/images/products/acrylic/1.png",
+      "sizes": [
+        { "label": "Medium", "price": 650 },
+        { "label": "Large", "price": 950 }
+      ]
+    },
+    {
+      "id": "box-wooden",
+      "name": "Natural Wooden Crate",
+      "material": "Wooden",
+      "subtitle": "Handcrafted teak crate, reusable keepsake",
+      "imageUrl": "/images/products/wooden/1.png",
+      "sizes": [
+        { "label": "Standard", "price": 720 },
+        { "label": "Premium", "price": 1100 }
+      ]
+    },
+    {
+      "id": "box-metal",
+      "name": "Brushed Metal Basket",
+      "material": "Metal",
+      "subtitle": "Gold wire weave for luxury gifting",
+      "imageUrl": "/images/products/metal/1.png",
+      "sizes": [
+        { "label": "Standard", "price": 850 },
+        { "label": "Grand", "price": 1250 }
+      ]
+    }
+  ],
+  "fillers": [
+    {
+      "id": "fill-bunny-lamp",
+      "name": "Korean Bunny Mood Lamp",
+      "category": "Korean Cute",
+      "subtitle": "Soft silicone warm night light",
+      "price": 549,
+      "imageUrl": "/images/products/acrylic/2.png"
+    },
+    {
+      "id": "fill-bento-tumbler",
+      "name": "Pastel Bento Tumbler & Charm",
+      "category": "Korean Cute",
+      "subtitle": "Viral Korean aesthetic drinkware",
+      "price": 399,
+      "imageUrl": "/images/products/acrylic/1.png"
+    },
+    {
+      "id": "fill-bear-plush",
+      "name": "Mini Bear Plush Keychain",
+      "category": "Korean Cute",
+      "subtitle": "Gift-ready pastel plushie",
+      "price": 249,
+      "imageUrl": "/images/products/metal/3.png"
+    },
+    {
+      "id": "fill-lambo-car",
+      "name": "Alloy Supercar 1:24",
+      "category": "Metal Cars",
+      "subtitle": "Die-cast metal, openable doors & light",
+      "price": 890,
+      "imageUrl": "/images/products/wooden/3.png"
+    },
+    {
+      "id": "fill-coupe-car",
+      "name": "Classic Coupe 1:32",
+      "category": "Metal Cars",
+      "subtitle": "Pull-back metal collector car",
+      "price": 490,
+      "imageUrl": "/images/products/wooden/1.png"
+    },
+    {
+      "id": "fill-choco",
+      "name": "Imported Assorted Chocolates",
+      "category": "Chocolates & Gifts",
+      "subtitle": "Curated duty-free truffles & pralines",
+      "price": 450,
+      "imageUrl": "/images/products/special/valentines-chocolate.png"
+    },
+    {
+      "id": "fill-roses",
+      "name": "Eternal Silk Roses Accent",
+      "category": "Chocolates & Gifts",
+      "subtitle": "Decorative floral arrangement",
+      "price": 350,
+      "imageUrl": "/images/products/acrylic/3.png"
+    },
+    {
+      "id": "fill-perfume",
+      "name": "Signature Fragrance 50ml",
+      "category": "Perfumes",
+      "subtitle": "Long-lasting Eau de Parfum",
+      "price": 590,
+      "imageUrl": "/images/bottle-yellow.png"
+    }
+  ]
+}

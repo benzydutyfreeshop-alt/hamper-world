@@ -11,8 +11,14 @@ export function Footer() {
                     {/* Brand Column */}
                     <div className="col-span-1 md:col-span-2">
                         <div className="flex items-center gap-4 mb-6 group">
-                            <div className="relative flex items-center justify-center w-16 h-16 bg-white rounded-2xl shadow-lg border border-white/10 transition-transform duration-300 group-hover:scale-105">
-                                <span className="font-serif text-4xl text-brand-primary">H</span>
+                            <div className="relative flex items-center justify-center w-16 h-16 bg-white rounded-full overflow-hidden shadow-lg border border-brand-accent/20 transition-transform duration-300 group-hover:scale-105">
+                                <Image
+                                    src="/images/logo.png"
+                                    alt="Hamper World Logo"
+                                    fill
+                                    sizes="64px"
+                                    className="object-contain p-0.5"
+                                />
                             </div>
                             <h3 className="text-2xl font-serif font-bold tracking-widest text-white group-hover:text-brand-accent transition-colors">
                                 HAMPER WORLD

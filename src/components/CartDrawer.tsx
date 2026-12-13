@@ -20,7 +20,8 @@ export function CartDrawer() {
         let message = "Hello Hamper World, I am interested in ordering the following:\n\n";
 
         items.forEach(item => {
-            message += `• ${item.quantity}x ${item.product.name} (${item.selectedVariant.category} - ${item.selectedVariant.size}) - ₹${item.selectedVariant.price * item.quantity}\n`;
+            const tag = item.product.itemType === 'rental' ? ' [RENTAL]' : '';
+            message += `• ${item.quantity}x ${item.product.name}${tag} (${item.selectedVariant.category} - ${item.selectedVariant.size}) - ₹${item.selectedVariant.price * item.quantity}\n`;
         });
 
         message += `\nTotal Estimate: ₹${totalPrice.toFixed(2)}`;
@@ -45,7 +46,7 @@ export function CartDrawer() {
 
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 border-b border-gray-100">
-                    <h2 className="text-xl font-serif text-brand-primary">Your Selection</h2>
+                    <h2 className="text-xl font-serif text-neutral-900">Your Bag</h2>
                     <button onClick={closeCart} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
                         <X className="w-6 h-6 text-brand-primary" />
                     </button>

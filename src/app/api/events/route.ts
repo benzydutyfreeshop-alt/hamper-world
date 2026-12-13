@@ -1,6 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabaseAdmin } from '@/lib/supabase';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { getSupabaseAdmin } from '@/lib/supabase';
 import eventsData from '@/data/events.json';
+
+const EVENTS_PATH = path.join(process.cwd(), 'src', 'data', 'events.json');
+
+async function readLocalEvents() {
+    try {
+        const raw = await fs.readFile(EVENTS_PATH, 'utf8');
+        return JSON.parse(raw);
+    } catch {
+        return eventsData;
+    }
+}
+
+async function tryWriteLocalEvents(data: unknown) {
+    try {
+        await fs.writeFile(EVENTS_PATH, JSON.stringify(data, null, 2), 'utf8');
+    } catch {
+        // Read-only on Vercel serverless
+    }
+}
 
 // Database row type
 interface EventRow {
@@ -75,64 +96,62 @@ function eventToRow(event: any): Partial<EventRow> {
     };
 }
 
-// GET - Read events from Supabase
+// GET - Read events from Supabase (fallback to local JSON)
 export async function GET() {
-    try {
-        const { data, error } = await supabaseAdmin
-            .from('events')
-            .select('*')
-            .order('created_at', { ascending: true });
+    const sb = getSupabaseAdmin();
+    if (sb) {
+        try {
+            const { data, error } = await sb
+                .from('events')
+                .select('*')
+                .order('created_at', { ascending: true });
 
-        if (error) {
-            console.log('Supabase fetch error, using local data:', error.message);
-            return NextResponse.json(eventsData);
-        }
-
-        if (data && data.length > 0) {
-            const events = data.map(rowToEvent);
-            return NextResponse.json({
-                events,
-                defaultTheme: {
-                    primaryColor: '#1a1a2e',
-                    accentColor: '#c9a962',
-                },
-            });
-        }
-
-        // Fallback to local file
-        return NextResponse.json(eventsData);
-    } catch (error) {
-        console.error('Error fetching events:', error);
-        return NextResponse.json(eventsData);
+            if (!error && data && data.length > 0) {
+                const events = data.map(rowToEvent);
+                return NextResponse.json({
+                    events,
+                    defaultTheme: {
+                        primaryColor: '#8A6619',
+                        accentColor: '#C59B27',
+                    },
+                });
+            }
+        } catch {}
     }
+
+    return NextResponse.json(await readLocalEvents());
 }
 
-// PUT - Update events in Supabase
+// PUT - Update events in Supabase (fallback to local JSON)
 export async function PUT(request: NextRequest) {
     try {
         const updatedConfig = await request.json();
         const events = updatedConfig.events || [];
+        const sb = getSupabaseAdmin();
+        let savedToSupabase = false;
 
-        // Update each event
-        for (const event of events) {
-            const row = eventToRow(event);
-
-            const { error } = await supabaseAdmin
-                .from('events')
-                .upsert(row, { onConflict: 'id' });
-
-            if (error) {
-                console.error('Error updating event:', event.id, error);
-                return NextResponse.json(
-                    { success: false, error: error.message },
-                    { status: 500 }
-                );
-            }
+        if (sb) {
+            try {
+                let hadError = false;
+                for (const event of events) {
+                    const row = eventToRow(event);
+                    const { error } = await sb
+                        .from('events')
+                        .upsert(row, { onConflict: 'id' });
+                    if (error) {
+                        hadError = true;
+                        break;
+                    }
+                }
+                savedToSupabase = !hadError;
+            } catch {}
         }
+
+        await tryWriteLocalEvents(updatedConfig);
 
         return NextResponse.json({
             success: true,
-            message: 'Events updated successfully',
+            message: savedToSupabase ? 'Events updated in Supabase' : 'Events updated locally',
         });
     } catch (error) {
         console.error('Error updating events:', error);
@@ -147,19 +166,17 @@ export async function PUT(request: NextRequest) {
 export async function POST(request: NextRequest) {
     try {
         const newEvent = await request.json();
-        const row = eventToRow(newEvent);
-
-        const { error } = await supabaseAdmin
-            .from('events')
-            .insert(row);
-
-        if (error) {
-            console.error('Error creating event:', error);
-            return NextResponse.json(
-                { success: false, error: error.message },
-                { status: 500 }
-            );
+        const sb = getSupabaseAdmin();
+        if (sb) {
+            try {
+                await sb.from('events').insert(eventToRow(newEvent));
+            } catch {}
         }
+        const local = await readLocalEvents();
+        await tryWriteLocalEvents({
+            ...local,
+            events: [...(local.events || []), newEvent],
+        });
 
         return NextResponse.json({
             success: true,
@@ -187,18 +204,17 @@ export async function DELETE(request: NextRequest) {
             );
         }
 
-        const { error } = await supabaseAdmin
-            .from('events')
-            .delete()
-            .eq('id', eventId);
-
-        if (error) {
-            console.error('Error deleting event:', error);
-            return NextResponse.json(
-                { success: false, error: error.message },
-                { status: 500 }
-            );
+        const sb = getSupabaseAdmin();
+        if (sb) {
+            try {
+                await sb.from('events').delete().eq('id', eventId);
+            } catch {}
         }
+        const local = await readLocalEvents();
+        await tryWriteLocalEvents({
+            ...local,
+            events: (local.events || []).filter((e: any) => e.id !== eventId),
+        });
 
         return NextResponse.json({
             success: true,

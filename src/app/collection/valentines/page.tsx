@@ -77,7 +77,7 @@ function ValentinesContent() {
     const activeFilterCount = (selectedCategory ? 1 : 0) + (selectedBundle ? 1 : 0);
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-pink-50 to-white">
+        <div className="min-h-screen bg-white">
             {/* Header */}
             <div className="bg-gradient-to-r from-pink-500 to-rose-500 text-white py-12 px-4">
                 <div className="container mx-auto max-w-6xl text-center">

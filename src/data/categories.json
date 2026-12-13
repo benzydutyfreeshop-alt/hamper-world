@@ -1,0 +1,58 @@
+{
+  "categories": [
+    {
+      "id": "rentals",
+      "name": "Event Rentals",
+      "subtitle": "Bride, Groom & Events",
+      "description": "Curated Bride to Be, Groom to Be, Anniversary, and Birthday event setups & props.",
+      "icon": "CalendarHeart",
+      "href": "/rentals"
+    },
+    {
+      "id": "hampers",
+      "name": "Hampers",
+      "subtitle": "Acrylic, Wood & Metal",
+      "description": "Handcrafted Acrylic, Wooden, and Metal gift hampers.",
+      "icon": "Gift",
+      "href": "/collection/all"
+    },
+    {
+      "id": "korean",
+      "name": "Korean Cute",
+      "subtitle": "Lamps, Plush & Gifts",
+      "description": "Aesthetic mood lamps, pastel tumblers, plushies, and Korean-style giftable finds.",
+      "icon": "Heart",
+      "href": "/collection/korean"
+    },
+    {
+      "id": "cars",
+      "name": "Metal Cars",
+      "subtitle": "1:24 & 1:32 Variants",
+      "description": "Collector die-cast alloy models in 1:24 and 1:32 scales with detailed finishes.",
+      "icon": "Car",
+      "href": "/collection/cars"
+    }
+  ],
+  "occasions": [
+    {
+      "id": "bride",
+      "title": "Bride to Be",
+      "subtitle": "Arch rentals, sashes & bridesmaid hampers"
+    },
+    {
+      "id": "groom",
+      "title": "Groom to Be",
+      "subtitle": "Lounge props, wooden crates & metal cars"
+    },
+    {
+      "id": "anniversary",
+      "title": "Anniversary",
+      "subtitle": "Candlelight decor, roses & luxury baskets"
+    },
+    {
+      "id": "birthday",
+      "title": "Birthday & Celebrations",
+      "subtitle": "Pastel backdrops, Korean cute & die-cast gifts"
+    }
+  ]
+}

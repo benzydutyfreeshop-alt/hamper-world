@@ -1,7 +1,450 @@
 [
   {
+    "id": "rent-bride-1",
+    "name": "Bride to Be Pearl Arch & Neon Setup",
+    "itemType": "rental",
+    "mainCategory": "rentals",
+    "occasions": [
+      "bride"
+    ],
+    "variants": [
+      {
+        "size": "Arch + Neon (1 Day)",
+        "price": 799,
+        "category": "Rental",
+        "colorHex": "#FAF6EC"
+      },
+      {
+        "size": "Full Backdrop Kit (1 Day)",
+        "price": 1299,
+        "category": "Rental",
+        "colorHex": "#F3E8E8"
+      }
+    ],
+    "collectionTag": "Bride to Be",
+    "description": "Minimalist pearl-draped circular arch with warm LED 'Bride to Be' neon sign and floral standees for bridal showers and mehndi mornings.",
+    "imageUrl": "/wedding-hamper.png",
+    "notes": {
+      "top": "Pearl Arch",
+      "heart": "Warm Neon",
+      "base": "1-Day Rental"
+    }
+  },
+  {
+    "id": "rent-bride-2",
+    "name": "Bride to Be Satin Sash, Crown & Table Decor",
+    "itemType": "rental",
+    "mainCategory": "rentals",
+    "occasions": [
+      "bride"
+    ],
+    "variants": [
+      {
+        "size": "Table & Props Kit (1 Day)",
+        "price": 499,
+        "category": "Rental",
+        "colorHex": "#F5EBE0"
+      }
+    ],
+    "collectionTag": "Bride to Be",
+    "description": "Curated table centerpiece props, pearl crown, satin sash, and gold candle holders ready for Bride to Be celebrations.",
+    "imageUrl": "/images/products/special/valentines-roses.png",
+    "notes": {
+      "top": "Pearl Crown",
+      "heart": "Table Centerpiece",
+      "base": "1-Day Rental"
+    }
+  },
+  {
+    "id": "rent-groom-1",
+    "name": "Groom to Be Lounge Backdrop & Props Set",
+    "itemType": "rental",
+    "mainCategory": "rentals",
+    "occasions": [
+      "groom"
+    ],
+    "variants": [
+      {
+        "size": "Standard Props (1 Day)",
+        "price": 699,
+        "category": "Rental",
+        "colorHex": "#1C1917"
+      },
+      {
+        "size": "Deluxe Lounge Set (1 Day)",
+        "price": 1199,
+        "category": "Rental",
+        "colorHex": "#D6D3D1"
+      }
+    ],
+    "collectionTag": "Groom to Be",
+    "description": "Clean charcoal and brushed gold backdrop frame with 'Groom to Be' signage, pedestal stands, and celebration props.",
+    "imageUrl": "/wooden-hamper.png",
+    "notes": {
+      "top": "Backdrop Frame",
+      "heart": "Pedestal Stands",
+      "base": "1-Day Rental"
+    }
+  },
+  {
+    "id": "rent-groom-2",
+    "name": "Groom to Be Welcome Standee & Ring Frame",
+    "itemType": "rental",
+    "mainCategory": "rentals",
+    "occasions": [
+      "groom"
+    ],
+    "variants": [
+      {
+        "size": "Standee + Ring (1 Day)",
+        "price": 549,
+        "category": "Rental",
+        "colorHex": "#262626"
+      }
+    ],
+    "collectionTag": "Groom to Be",
+    "description": "Sleek minimalist welcome easel and gold ring frame for bachelor gatherings and groom celebrations.",
+    "imageUrl": "/images/products/wooden/3.png",
+    "notes": {
+      "top": "Gold Ring",
+      "heart": "Welcome Easel",
+      "base": "1-Day Rental"
+    }
+  },
+  {
+    "id": "rent-anniv-1",
+    "name": "Anniversary Candlelight Table & LED Letters",
+    "itemType": "rental",
+    "mainCategory": "rentals",
+    "occasions": [
+      "anniversary"
+    ],
+    "variants": [
+      {
+        "size": "Table Setup (1 Day)",
+        "price": 999,
+        "category": "Rental",
+        "colorHex": "#C59B27"
+      },
+      {
+        "size": "Full Room Decor (1 Day)",
+        "price": 1599,
+        "category": "Rental",
+        "colorHex": "#FAF6EC"
+      }
+    ],
+    "collectionTag": "Anniversary",
+    "description": "Romantic warm brass candle stands, marquee LED letters, and silk floral runners designed for intimate anniversary dinners.",
+    "imageUrl": "/images/products/metal/1.png",
+    "notes": {
+      "top": "Brass Candles",
+      "heart": "LED Letters",
+      "base": "1-Day Rental"
+    }
+  },
+  {
+    "id": "rent-bday-1",
+    "name": "Celebration Pastel Arch & Cake Pedestal",
+    "itemType": "rental",
+    "mainCategory": "rentals",
+    "occasions": [
+      "birthday",
+      "bride"
+    ],
+    "variants": [
+      {
+        "size": "Arch + Pedestal (1 Day)",
+        "price": 649,
+        "category": "Rental",
+        "colorHex": "#EADEC2"
+      }
+    ],
+    "collectionTag": "Birthday",
+    "description": "Minimalist ivory arch backdrop paired with a fluted cake pedestal for birthdays, baby showers, and milestone evenings.",
+    "imageUrl": "/acrylic-hamper.png",
+    "notes": {
+      "top": "Ivory Arch",
+      "heart": "Cake Pedestal",
+      "base": "1-Day Rental"
+    }
+  },
+  {
+    "id": "kr-lamp-1",
+    "name": "Korean Soft Bunny Silicone Mood Lamp",
+    "itemType": "shop",
+    "mainCategory": "korean",
+    "occasions": [
+      "bride",
+      "birthday"
+    ],
+    "variants": [
+      {
+        "size": "Warm Cream",
+        "price": 549,
+        "category": "Korean Cute",
+        "colorHex": "#FAF5EF"
+      },
+      {
+        "size": "Blush Peach",
+        "price": 549,
+        "category": "Korean Cute",
+        "colorHex": "#F3E5E5"
+      }
+    ],
+    "collectionTag": "Korean Cute",
+    "description": "Tap-to-dim soft silicone bunny night lamp in aesthetic Korean pastel tones. Gift-boxed and ideal for hampers or bedside styling.",
+    "imageUrl": "/images/products/acrylic/2.png",
+    "notes": {
+      "top": "Touch Dimming",
+      "heart": "USB Rechargeable",
+      "base": "Korean Cute"
+    }
+  },
+  {
+    "id": "kr-tumbler-1",
+    "name": "Pastel Bento Tumbler & Charm Set",
+    "itemType": "shop",
+    "mainCategory": "korean",
+    "occasions": [
+      "bride",
+      "birthday"
+    ],
+    "variants": [
+      {
+        "size": "Milk Ivory",
+        "price": 399,
+        "category": "Korean Cute",
+        "colorHex": "#F5F5F4"
+      },
+      {
+        "size": "Sky Pastel",
+        "price": 399,
+        "category": "Korean Cute",
+        "colorHex": "#DBEAFE"
+      }
+    ],
+    "collectionTag": "Korean Cute",
+    "description": "Minimalist insulated Korean-style tumbler complete with matching silicone strap and cute charm keychain.",
+    "imageUrl": "/images/products/acrylic/1.png",
+    "notes": {
+      "top": "Insulated Cup",
+      "heart": "Cute Charm",
+      "base": "Korean Cute"
+    }
+  },
+  {
+    "id": "kr-plush-1",
+    "name": "Mini Bear Plush & Keychain Gift Box",
+    "itemType": "shop",
+    "mainCategory": "korean",
+    "occasions": [
+      "anniversary",
+      "birthday"
+    ],
+    "variants": [
+      {
+        "size": "Caramel Bear",
+        "price": 349,
+        "category": "Korean Cute",
+        "colorHex": "#D6B89C"
+      },
+      {
+        "size": "Ivory Bear",
+        "price": 349,
+        "category": "Korean Cute",
+        "colorHex": "#FFFFFF"
+      }
+    ],
+    "collectionTag": "Korean Cute",
+    "description": "Ultra-soft mini Korean plush bear keychain presented in a clear keepsake gift sleeve.",
+    "imageUrl": "/images/products/metal/3.png",
+    "notes": {
+      "top": "Plush Charm",
+      "heart": "Gift Sleeve",
+      "base": "Korean Cute"
+    }
+  },
+  {
+    "id": "kr-desk-1",
+    "name": "Aesthetic K-Style Stationery & Clips Set",
+    "itemType": "shop",
+    "mainCategory": "korean",
+    "occasions": [
+      "birthday",
+      "bride"
+    ],
+    "variants": [
+      {
+        "size": "Milk Tea Set",
+        "price": 449,
+        "category": "Korean Cute",
+        "colorHex": "#E7D8C9"
+      },
+      {
+        "size": "Soft Lavender",
+        "price": 449,
+        "category": "Korean Cute",
+        "colorHex": "#EDE9FE"
+      }
+    ],
+    "collectionTag": "Korean Cute",
+    "description": "Curated Korean stationery kit featuring pastel gel pens, acrylic clips, mini notebook, and sticker sheets.",
+    "imageUrl": "/images/products/acrylic/3.png",
+    "notes": {
+      "top": "Pastel Pens",
+      "heart": "Acrylic Clips",
+      "base": "Korean Cute"
+    }
+  },
+  {
+    "id": "car-lambo-1",
+    "name": "Lamborghini Aventador Die-Cast 1:24",
+    "itemType": "shop",
+    "mainCategory": "cars",
+    "occasions": [
+      "groom",
+      "birthday"
+    ],
+    "variants": [
+      {
+        "size": "1:24 Matte Black",
+        "price": 890,
+        "category": "Metal Cars",
+        "colorHex": "#171717"
+      },
+      {
+        "size": "1:24 Solar Gold",
+        "price": 920,
+        "category": "Metal Cars",
+        "colorHex": "#C59B27"
+      },
+      {
+        "size": "1:24 Crimson Red",
+        "price": 890,
+        "category": "Metal Cars",
+        "colorHex": "#B91C1C"
+      }
+    ],
+    "collectionTag": "Metal Cars",
+    "description": "Heavy alloy die-cast supercar model with scissor-opening doors, LED headlights, engine sound, and pull-back action.",
+    "imageUrl": "/images/products/wooden/3.png",
+    "notes": {
+      "top": "1:24 Alloy",
+      "heart": "Openable Doors",
+      "base": "Lights & Sound"
+    }
+  },
+  {
+    "id": "car-gwagon-1",
+    "name": "Mercedes G-Wagon Die-Cast 1:24",
+    "itemType": "shop",
+    "mainCategory": "cars",
+    "occasions": [
+      "groom",
+      "birthday"
+    ],
+    "variants": [
+      {
+        "size": "1:24 Obsidian Black",
+        "price": 950,
+        "category": "Metal Cars",
+        "colorHex": "#1C1917"
+      },
+      {
+        "size": "1:24 Pearl White",
+        "price": 950,
+        "category": "Metal Cars",
+        "colorHex": "#F5F5F4"
+      },
+      {
+        "size": "1:24 Olive Matte",
+        "price": 990,
+        "category": "Metal Cars",
+        "colorHex": "#3F6212"
+      }
+    ],
+    "collectionTag": "Metal Cars",
+    "description": "Detailed SUV metal collector model featuring four opening doors, spare tire cover, suspension, and rubber tires.",
+    "imageUrl": "/images/products/wooden/1.png",
+    "notes": {
+      "top": "1:24 SUV",
+      "heart": "4 Open Doors",
+      "base": "Rubber Tires"
+    }
+  },
+  {
+    "id": "car-classic-1",
+    "name": "Vintage Beetle Collector Edition 1:32",
+    "itemType": "shop",
+    "mainCategory": "cars",
+    "occasions": [
+      "anniversary",
+      "birthday"
+    ],
+    "variants": [
+      {
+        "size": "1:32 Forest Green",
+        "price": 490,
+        "category": "Metal Cars",
+        "colorHex": "#047857"
+      },
+      {
+        "size": "1:32 Champagne Silver",
+        "price": 490,
+        "category": "Metal Cars",
+        "colorHex": "#D6D3D1"
+      }
+    ],
+    "collectionTag": "Metal Cars",
+    "description": "Classic retro metal car in 1:32 scale with chrome detailing, opening doors, and smooth pull-back drive.",
+    "imageUrl": "/images/products/metal/2.png",
+    "notes": {
+      "top": "1:32 Retro",
+      "heart": "Chrome Trim",
+      "base": "Alloy Body"
+    }
+  },
+  {
+    "id": "car-porsche-1",
+    "name": "Porsche 911 GT3 Collector 1:32",
+    "itemType": "shop",
+    "mainCategory": "cars",
+    "occasions": [
+      "groom",
+      "birthday"
+    ],
+    "variants": [
+      {
+        "size": "1:32 Warm Gold",
+        "price": 550,
+        "category": "Metal Cars",
+        "colorHex": "#C59B27"
+      },
+      {
+        "size": "1:32 Slate Blue",
+        "price": 550,
+        "category": "Metal Cars",
+        "colorHex": "#334155"
+      }
+    ],
+    "collectionTag": "Metal Cars",
+    "description": "Precision 1:32 scale sports coupe with rear spoiler, detailed cockpit interior, and glossy metallic finish.",
+    "imageUrl": "/images/products/metal/1.png",
+    "notes": {
+      "top": "1:32 Coupe",
+      "heart": "Detailed Cabin",
+      "base": "Metallic Paint"
+    }
+  },
+  {
     "id": "ac1",
     "name": "Crystal Clear Acrylic Hamper",
+    "itemType": "shop",
+    "mainCategory": "hampers",
+    "occasions": [
+      "bride",
+      "anniversary"
+    ],
     "variants": [
       {
         "size": "Medium",
@@ -16,17 +459,24 @@
     ],
     "collectionTag": "Modern",
     "valentineCategory": "her",
-    "description": "Premium transparent acrylic box with gold accents. Perfect for colorful macaroons, flowers, and cosmetics.",
+    "description": "Premium transparent acrylic box with gold accents. Perfect for curated chocolates, Korean gifts, flowers, and cosmetics.",
     "imageUrl": "/images/products/acrylic/1.png",
     "notes": {
-      "top": "Macaroons",
+      "top": "Chocolates",
       "heart": "Flowers",
       "base": "Acrylic"
     }
   },
   {
     "id": "ac2",
-    "name": "Personalized Gift Cube",
+    "name": "Personalized Acrylic Gift Cube",
+    "itemType": "shop",
+    "mainCategory": "hampers",
+    "occasions": [
+      "bride",
+      "anniversary",
+      "birthday"
+    ],
     "variants": [
       {
         "size": "Standard",
@@ -36,17 +486,23 @@
     ],
     "collectionTag": "Love",
     "valentineCategory": "couples",
-    "description": "A stunning acrylic cube with personalized name deal, filled with chocolates and a teddy.",
+    "description": "A stunning acrylic cube with personalized name decal, filled with chocolates and a keepsake plush.",
     "imageUrl": "/images/products/acrylic/2.png",
     "notes": {
-      "top": "Teddy",
+      "top": "Plush",
       "heart": "Chocolates",
       "base": "Acrylic"
     }
   },
   {
     "id": "ac3",
-    "name": "Luxury Floral Display",
+    "name": "Luxury Floral Acrylic Display",
+    "itemType": "shop",
+    "mainCategory": "hampers",
+    "occasions": [
+      "bride",
+      "anniversary"
+    ],
     "variants": [
       {
         "size": "Large",
@@ -56,7 +512,7 @@
     ],
     "collectionTag": "Modern",
     "valentineCategory": "her",
-    "description": "High-clarity acrylic box showcasing a vibrant arrangement of eternal roses.",
+    "description": "High-clarity acrylic box showcasing a vibrant arrangement of eternal roses and gourmet treats.",
     "imageUrl": "/images/products/acrylic/3.png",
     "notes": {
       "top": "Roses",
@@ -66,7 +522,13 @@
   },
   {
     "id": "wd1",
-    "name": "Rustic Wooden Crate",
+    "name": "Rustic Wooden Crate Hamper",
+    "itemType": "shop",
+    "mainCategory": "hampers",
+    "occasions": [
+      "groom",
+      "anniversary"
+    ],
     "variants": [
       {
         "size": "Standard",
@@ -81,7 +543,7 @@
     ],
     "collectionTag": "Classic",
     "valentineCategory": "him",
-    "description": "Handcrafted wooden crate with a rustic finish. Ideal for organic goodies, coffee jars, and dry fruits.",
+    "description": "Handcrafted wooden crate with a rustic finish. Ideal for gourmet goodies, coffee jars, perfumes, and dry fruits.",
     "imageUrl": "/images/products/wooden/1.png",
     "notes": {
       "top": "Dry Fruits",
@@ -91,7 +553,13 @@
   },
   {
     "id": "wd2",
-    "name": "Gourmet Picnic Tray",
+    "name": "Gourmet Wooden Picnic Tray",
+    "itemType": "shop",
+    "mainCategory": "hampers",
+    "occasions": [
+      "anniversary",
+      "birthday"
+    ],
     "variants": [
       {
         "size": "Standard",
@@ -101,17 +569,23 @@
     ],
     "collectionTag": "Classic",
     "valentineCategory": "couples",
-    "description": "Elegant wooden tray hamper filled with cheese, crackers, and sparkling juice.",
+    "description": "Elegant wooden tray hamper arranged with artisan snacks, chocolates, and sparkling juice.",
     "imageUrl": "/images/products/wooden/2.png",
     "notes": {
-      "top": "Cheese",
-      "heart": "Crackers",
+      "top": "Artisan Treats",
+      "heart": "Chocolates",
       "base": "Wood"
     }
   },
   {
     "id": "wd3",
-    "name": "Vintage Treasure Box",
+    "name": "Vintage Wooden Treasure Box",
+    "itemType": "shop",
+    "mainCategory": "hampers",
+    "occasions": [
+      "groom",
+      "anniversary"
+    ],
     "variants": [
       {
         "size": "Medium",
@@ -121,17 +595,23 @@
     ],
     "collectionTag": "Vintage",
     "valentineCategory": "him",
-    "description": "A classic wooden box with brass latch, perfect for keepsakes and premium tea collections.",
+    "description": "Classic wooden box with brass latch, perfect for keepsakes, die-cast cars, and fragrance gifts.",
     "imageUrl": "/images/products/wooden/3.png",
     "notes": {
-      "top": "Tea",
-      "heart": "Keepsakes",
+      "top": "Keepsakes",
+      "heart": "Brass Latch",
       "base": "Wood"
     }
   },
   {
     "id": "mt1",
-    "name": "Gold Wire Luxury Basket",
+    "name": "Gold Wire Luxury Metal Basket",
+    "itemType": "shop",
+    "mainCategory": "hampers",
+    "occasions": [
+      "bride",
+      "anniversary"
+    ],
     "variants": [
       {
         "size": "Standard",
@@ -151,7 +631,13 @@
   },
   {
     "id": "mt2",
-    "name": "Rose Gold Spa Collection",
+    "name": "Rose Gold Metal Spa Hamper",
+    "itemType": "shop",
+    "mainCategory": "hampers",
+    "occasions": [
+      "bride",
+      "birthday"
+    ],
     "variants": [
       {
         "size": "Standard",
@@ -161,17 +647,23 @@
     ],
     "collectionTag": "Luxury",
     "valentineCategory": "her",
-    "description": "Modern rose gold metal basket filled with rejuvenating face masks and bath bombs.",
+    "description": "Modern rose gold metal basket filled with Korean skincare masks, bath treats, and chocolates.",
     "imageUrl": "/images/products/metal/2.png",
     "notes": {
-      "top": "Face Masks",
-      "heart": "Bath Bombs",
+      "top": "Skincare",
+      "heart": "Bath Treats",
       "base": "Rose Gold"
     }
   },
   {
     "id": "mt3",
-    "name": "Silver Filigree Hamper",
+    "name": "Silver Filigree Metal Hamper",
+    "itemType": "shop",
+    "mainCategory": "hampers",
+    "occasions": [
+      "birthday",
+      "bride"
+    ],
     "variants": [
       {
         "size": "Small",
@@ -181,17 +673,23 @@
     ],
     "collectionTag": "Modern",
     "valentineCategory": "kids",
-    "description": "Intricate silver metal basket, perfect for small cosmetic gifts and trinkets.",
+    "description": "Intricate silver metal basket, perfect for Korean cute gifts, cosmetics, and small keepsakes.",
     "imageUrl": "/images/products/metal/3.png",
     "notes": {
-      "top": "Cosmetics",
-      "heart": "Trinkets",
+      "top": "Keepsakes",
+      "heart": "Cosmetics",
       "base": "Silver"
     }
   },
   {
     "id": "val-choco-1",
     "name": "Heart of Gold Chocolate Box",
+    "itemType": "shop",
+    "mainCategory": "special",
+    "occasions": [
+      "anniversary",
+      "bride"
+    ],
     "variants": [
       {
         "size": "Standard",
@@ -208,7 +706,7 @@
     "eventTags": [
       "valentines"
     ],
-    "description": "Luxurious heart-shaped gold box filled with premium assorted chocolates, truffles, and pralines. Perfect for expressing your love.",
+    "description": "Luxurious heart-shaped gold box filled with premium assorted chocolates, truffles, and pralines.",
     "imageUrl": "/images/products/special/valentines-chocolate.png",
     "notes": {
       "top": "Truffles",
@@ -219,6 +717,12 @@
   {
     "id": "val-roses-1",
     "name": "Romance Deluxe Hamper",
+    "itemType": "shop",
+    "mainCategory": "special",
+    "occasions": [
+      "anniversary",
+      "bride"
+    ],
     "variants": [
       {
         "size": "Standard",
@@ -235,17 +739,22 @@
     "eventTags": [
       "valentines"
     ],
-    "description": "Beautiful wicker basket with fresh red roses, premium chocolates, champagne, and elegantly wrapped gifts.",
+    "description": "Curated celebration basket with roses, imported chocolates, and elegantly wrapped keepsake gifts.",
     "imageUrl": "/images/products/special/valentines-roses.png",
     "notes": {
       "top": "Roses",
-      "heart": "Champagne",
+      "heart": "Gift Set",
       "base": "Chocolates"
     }
   },
   {
     "id": "ram-dates-1",
     "name": "Premium Dates & Dry Fruits Box",
+    "itemType": "shop",
+    "mainCategory": "special",
+    "occasions": [
+      "anniversary"
+    ],
     "variants": [
       {
         "size": "Medium",
@@ -262,7 +771,7 @@
     "eventTags": [
       "ramadan"
     ],
-    "description": "Elegant wooden box with premium Medjool dates, mixed nuts, pistachios, almonds, dried apricots, and Arabic sweets.",
+    "description": "Elegant wooden box with premium Medjool dates, mixed nuts, pistachios, almonds, and sweets.",
     "imageUrl": "/images/products/special/ramadan-dates.png",
     "notes": {
       "top": "Dates",
@@ -273,6 +782,12 @@
   {
     "id": "ram-prayer-1",
     "name": "Prayer Essentials Gift Set",
+    "itemType": "shop",
+    "mainCategory": "special",
+    "occasions": [
+      "groom",
+      "anniversary"
+    ],
     "variants": [
       {
         "size": "Standard",
@@ -289,7 +804,7 @@
     "eventTags": [
       "ramadan"
     ],
-    "description": "Beautiful basket with prayer rug (janamaz), Quran with stand, tasbih beads, attar perfume, and miswak. A complete spiritual gift.",
+    "description": "Beautiful basket with prayer rug, Quran stand, tasbih beads, and attar perfume.",
     "imageUrl": "/images/products/special/ramadan-prayer.png",
     "notes": {
       "top": "Prayer Rug",
@@ -299,7 +814,12 @@
   },
   {
     "id": "ram-iftar-1",
-    "name": "Royal Iftar Hamper",
+    "name": "Royal Celebration Hamper",
+    "itemType": "shop",
+    "mainCategory": "special",
+    "occasions": [
+      "anniversary"
+    ],
     "variants": [
       {
         "size": "Family",
@@ -316,7 +836,7 @@
     "eventTags": [
       "ramadan"
     ],
-    "description": "Luxurious wicker hamper with dates, fruit juices, Arabic coffee, premium baklava, sherbet, and beautifully wrapped gifts.",
+    "description": "Luxurious celebration hamper with dates, gourmet treats, Arabic coffee, baklava, and wrapped gifts.",
     "imageUrl": "/images/products/special/ramadan-iftar.png",
     "notes": {
       "top": "Baklava",

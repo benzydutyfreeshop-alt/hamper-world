@@ -12,7 +12,7 @@ export function ProductGrid() {
                         The Collection
                     </span>
                     <h2 className="text-3xl md:text-4xl font-serif text-brand-primary">
-                        Curated Fragrances
+                        Curated Collection
                     </h2>
                 </div>
 
