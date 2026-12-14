@@ -92,6 +92,7 @@ export function Navbar() {
                     {/* Desktop Nav */}
                     <div className="hidden md:flex gap-7 items-center text-sm font-medium text-neutral-700">
                         <Link href="/" className="hover:text-brand-primary transition-colors">Home</Link>
+                        <Link href="/events" className="hover:text-brand-primary transition-colors">Events</Link>
                         <Link href="/rentals" className="hover:text-brand-primary transition-colors">Rentals</Link>
                         <Link href="/workshop" className="hover:text-brand-primary transition-colors">Workshop</Link>
                         <Link href="/products" className="hover:text-brand-primary transition-colors">Products</Link>
@@ -150,6 +151,13 @@ export function Navbar() {
                         onClick={() => setIsMobileMenuOpen(false)}
                     >
                         Home
+                    </Link>
+                    <Link
+                        href="/events"
+                        className="px-6 py-3 text-neutral-800 hover:bg-brand-soft font-medium"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                        Seasonal Events
                     </Link>
                     <Link
                         href="/rentals"

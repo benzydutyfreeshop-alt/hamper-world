@@ -7,15 +7,13 @@ import { useEvent } from '@/context/EventContext';
 export function PromoBanner() {
     const { currentEvent, isEventActive, bannerDismissed, dismissBanner } = useEvent();
 
-    // Debug logging
-    console.log('🎯 PromoBanner debug:', { currentEvent, isEventActive, bannerDismissed });
-
-    if (!isEventActive || !currentEvent) {
+    if (!isEventActive || !currentEvent || bannerDismissed) {
         return null;
     }
 
-    // Note: bannerDismissed is intentionally not checked for now to ensure banner shows
-    // To re-enable dismissible behavior, add: if (bannerDismissed) return null;
+    const rawLink = currentEvent.banner.link?.trim();
+    const targetHref =
+        rawLink && rawLink !== '/collection/all' ? rawLink : `/events/${currentEvent.id}`;
 
     return (
         <div
@@ -27,14 +25,12 @@ export function PromoBanner() {
             <div className="container mx-auto flex items-center justify-center gap-4">
                 <span className="animate-pulse">{currentEvent.banner.text}</span>
 
-                {currentEvent.banner.link && (
-                    <Link
-                        href={currentEvent.banner.link}
-                        className="inline-block px-4 py-1 bg-white/20 hover:bg-white/30 rounded-full text-xs font-bold transition-colors"
-                    >
-                        Shop Now →
-                    </Link>
-                )}
+                <Link
+                    href={targetHref}
+                    className="inline-block px-4 py-1 bg-white/20 hover:bg-white/30 rounded-full text-xs font-bold transition-colors"
+                >
+                    Open Event →
+                </Link>
             </div>
 
             {currentEvent.banner.dismissible && (

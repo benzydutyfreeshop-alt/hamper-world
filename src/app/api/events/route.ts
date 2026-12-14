@@ -108,18 +108,23 @@ export async function GET() {
 
             if (!error && data && data.length > 0) {
                 const events = data.map(rowToEvent);
-                return NextResponse.json({
-                    events,
-                    defaultTheme: {
-                        primaryColor: '#8A6619',
-                        accentColor: '#C59B27',
+                return NextResponse.json(
+                    {
+                        events,
+                        defaultTheme: {
+                            primaryColor: '#8A6619',
+                            accentColor: '#C59B27',
+                        },
                     },
-                });
+                    { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+                );
             }
         } catch {}
     }
 
-    return NextResponse.json(await readLocalEvents());
+    return NextResponse.json(await readLocalEvents(), {
+        headers: { 'Cache-Control': 'no-store, max-age=0' },
+    });
 }
 
 // PUT - Update events in Supabase (fallback to local JSON)

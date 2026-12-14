@@ -36,7 +36,7 @@ export function Footer() {
                         </h4>
                         <ul className="space-y-3 sm:space-y-4 text-sm text-white/60">
                             <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-                            <li><Link href="/#collection" className="hover:text-white transition-colors">Collection</Link></li>
+                            <li><Link href="/events" className="hover:text-white transition-colors">Events</Link></li>
                             <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
                             <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
                         </ul>

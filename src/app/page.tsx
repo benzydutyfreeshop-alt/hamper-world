@@ -1,4 +1,5 @@
 import { MinimalistHighlights } from '@/components/MinimalistHighlights';
+import { EventsStripSection } from '@/components/EventsStripSection';
 import { Hero } from '@/components/Hero';
 // import { CategoryShowcase } from '@/components/CategoryShowcase';
 import { EventPicks } from '@/components/EventPicks';
@@ -9,6 +10,7 @@ export default function Home() {
     return (
         <div className="bg-white">
             <MinimalistHighlights />
+            <EventsStripSection />
             <ValentineCategoryGrid />
             <EventPicks />
             <PriceBundleFilter />

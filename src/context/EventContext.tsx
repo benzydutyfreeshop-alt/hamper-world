@@ -1,96 +1,83 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, ReactNode } from 'react';
+import {
+    EventTheme,
+    EventBanner,
+    EventHeroOverride,
+    PromoEventItem,
+    EventConfig,
+    getEventPhase,
+} from '@/lib/event-utils';
 
-// Types
-export interface EventTheme {
-    primaryColor: string;
-    accentColor: string;
-    lightBg?: string;
-    bannerBg?: string;
-}
-
-export interface EventBanner {
-    text: string;
-    link?: string;
-    dismissible?: boolean;
-}
-
-export interface EventHeroOverride {
-    headline?: string;
-    tagline?: string;
-    image?: string;
-}
-
-export interface Event {
-    id: string;
-    name: string;
-    isActive: boolean;
-    startDate: string;
-    endDate: string;
-    theme: EventTheme;
-    banner: EventBanner;
-    discountPercent: number;
-    heroOverride?: EventHeroOverride;
-    featuredProducts?: string[];
-}
-
-export interface EventConfig {
-    events: Event[];
-    defaultTheme: {
-        primaryColor: string;
-        accentColor: string;
-    };
-}
+export type { EventTheme, EventBanner, EventHeroOverride, EventConfig };
+export type Event = PromoEventItem;
 
 interface EventContextType {
     currentEvent: Event | null;
+    allEvents: Event[];
+    liveEvents: Event[];
+    upcomingEvents: Event[];
+    pastEvents: Event[];
     theme: EventTheme;
     discountPercent: number;
     isEventActive: boolean;
     bannerDismissed: boolean;
     dismissBanner: () => void;
     getDiscountedPrice: (originalPrice: number) => number;
+    refreshEvents: () => Promise<void>;
 }
 
 const EventContext = createContext<EventContextType | undefined>(undefined);
 
-// Check if a date is within event range
-function isEventCurrentlyActive(event: Event): boolean {
-    if (!event.isActive) return false;
-
-    const now = new Date();
-    const start = new Date(event.startDate);
-    const end = new Date(event.endDate);
-    end.setHours(23, 59, 59, 999); // Include full end day
-
-    return now >= start && now <= end;
-}
-
-export function EventProvider({ children, eventConfig }: { children: ReactNode; eventConfig: EventConfig }) {
+export function EventProvider({
+    children,
+    eventConfig,
+    refreshEvents,
+}: {
+    children: ReactNode;
+    eventConfig: EventConfig;
+    refreshEvents?: () => Promise<void>;
+}) {
     const [bannerDismissed, setBannerDismissed] = useState(false);
-    const [currentEvent, setCurrentEvent] = useState<Event | null>(null);
 
-    // Find active event on mount
-    useEffect(() => {
-        const activeEvent = eventConfig.events.find(isEventCurrentlyActive) || null;
-        setCurrentEvent(activeEvent);
+    const { liveEvents, upcomingEvents, pastEvents, currentEvent } = useMemo(() => {
+        const now = new Date();
+        const live: Event[] = [];
+        const upcoming: Event[] = [];
+        const past: Event[] = [];
 
-        // Check if banner was dismissed for this event
-        if (activeEvent) {
-            const dismissedKey = `banner_dismissed_${activeEvent.id}`;
-            const wasDismissed = localStorage.getItem(dismissedKey) === 'true';
-            setBannerDismissed(wasDismissed);
+        for (const ev of eventConfig.events || []) {
+            const phase = getEventPhase(ev, now);
+            if (phase === 'live') live.push(ev);
+            else if (phase === 'coming_soon') upcoming.push(ev);
+            else if (phase === 'ended') past.push(ev);
         }
+
+        upcoming.sort((a, b) => a.startDate.localeCompare(b.startDate));
+        return {
+            liveEvents: live,
+            upcomingEvents: upcoming,
+            pastEvents: past,
+            currentEvent: live[0] || null,
+        };
     }, [eventConfig.events]);
 
-    // Apply theme colors to CSS variables
     useEffect(() => {
         if (currentEvent) {
-            // Event is active - apply event theme colors
+            const dismissedKey = `banner_dismissed_${currentEvent.id}`;
+            const wasDismissed = localStorage.getItem(dismissedKey) === 'true';
+            setBannerDismissed(wasDismissed);
+        } else {
+            setBannerDismissed(false);
+        }
+    }, [currentEvent]);
+
+    // Apply default Warm Gold theme (or active event theme)
+    useEffect(() => {
+        if (currentEvent) {
             document.documentElement.style.setProperty('--brand-primary', currentEvent.theme.primaryColor);
             document.documentElement.style.setProperty('--brand-accent', currentEvent.theme.accentColor);
-            // Keep page background pure white
             document.documentElement.style.setProperty('--brand-light', '#FFFFFF');
             document.documentElement.style.setProperty('--brand-dark', currentEvent.theme.primaryColor);
 
@@ -98,7 +85,6 @@ export function EventProvider({ children, eventConfig }: { children: ReactNode; 
                 document.documentElement.style.setProperty('--banner-bg', currentEvent.theme.bannerBg);
             }
         } else {
-            // No event - reset to default Warm Gold colors
             document.documentElement.style.setProperty('--brand-primary', '#8A6619');
             document.documentElement.style.setProperty('--brand-accent', '#C59B27');
             document.documentElement.style.setProperty('--brand-light', '#FFFFFF');
@@ -124,12 +110,17 @@ export function EventProvider({ children, eventConfig }: { children: ReactNode; 
 
     const value: EventContextType = {
         currentEvent,
-        theme: currentEvent?.theme || eventConfig.defaultTheme as EventTheme,
+        allEvents: eventConfig.events || [],
+        liveEvents,
+        upcomingEvents,
+        pastEvents,
+        theme: currentEvent?.theme || (eventConfig.defaultTheme as EventTheme),
         discountPercent: currentEvent?.discountPercent || 0,
         isEventActive: !!currentEvent,
         bannerDismissed,
         dismissBanner,
         getDiscountedPrice,
+        refreshEvents: refreshEvents || (async () => {}),
     };
 
     return (
@@ -147,20 +138,23 @@ export function useEvent() {
     return context;
 }
 
-// Safe version that returns defaults when context isn't available
 export function useEventSafe() {
     const context = useContext(EventContext);
 
-    // Return default values if context is not available
     if (context === undefined) {
         return {
             currentEvent: null,
+            allEvents: [] as Event[],
+            liveEvents: [] as Event[],
+            upcomingEvents: [] as Event[],
+            pastEvents: [] as Event[],
             theme: { primaryColor: '#8A6619', accentColor: '#C59B27' },
             discountPercent: 0,
             isEventActive: false,
             bannerDismissed: false,
-            dismissBanner: () => { },
+            dismissBanner: () => {},
             getDiscountedPrice: (price: number) => price,
+            refreshEvents: async () => {},
         };
     }
     return context;

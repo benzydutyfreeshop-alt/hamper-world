@@ -1,13 +1,14 @@
 "use client";
 
 import { useEventSafe } from '@/context/EventContext';
-import { products } from '@/types/products';
+import { useCatalog } from '@/context/CatalogContext';
 import { ProductCard } from '@/components/ProductCard';
 import Link from 'next/link';
 import { ArrowLeft, Sparkles } from 'lucide-react';
 
 export default function FeaturedCollectionPage() {
     const { currentEvent, isEventActive } = useEventSafe();
+    const { products } = useCatalog();
 
     // Get featured products if event is active
     const featuredProducts = isEventActive && currentEvent?.featuredProducts

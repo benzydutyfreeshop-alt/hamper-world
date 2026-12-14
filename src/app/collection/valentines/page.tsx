@@ -4,7 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Heart, Filter, X, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
-import products from '@/data/products.json';
+import { useCatalog } from '@/context/CatalogContext';
 import { PersonalizationOptions } from '@/components/PersonalizationOptions';
 
 interface Product {
@@ -35,6 +35,7 @@ const bundleRanges: Record<string, { min: number; max: number; label: string }> 
 };
 
 function ValentinesContent() {
+    const { products } = useCatalog();
     const searchParams = useSearchParams();
     const forCategory = searchParams.get('for');
     const bundle = searchParams.get('bundle');

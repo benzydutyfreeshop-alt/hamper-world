@@ -1,7 +1,7 @@
 "use client";
 
 import { useEventSafe } from '@/context/EventContext';
-import { products } from '@/types/products';
+import { useCatalog } from '@/context/CatalogContext';
 import { ProductCard } from './ProductCard';
 import Link from 'next/link';
 import { ArrowRight, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -9,6 +9,7 @@ import { useRef } from 'react';
 
 export function EventPicks() {
     const { currentEvent, isEventActive } = useEventSafe();
+    const { products } = useCatalog();
     const scrollRef = useRef<HTMLDivElement>(null);
 
     // Don't render if no active event or no featured products
@@ -110,10 +111,10 @@ export function EventPicks() {
                 {/* CTA Button */}
                 <div className="text-center mt-8 md:mt-0">
                     <Link
-                        href="/collection/featured"
+                        href={`/events/${currentEvent.id}`}
                         className="inline-flex items-center gap-2 bg-brand-primary text-white px-6 md:px-8 py-3 md:py-4 text-xs md:text-sm uppercase tracking-widest hover:bg-brand-dark transition-all duration-300 hover:shadow-lg rounded-lg md:rounded-none"
                     >
-                        View All Collection
+                        View Event Collection
                         <ArrowRight className="w-4 h-4" />
                     </Link>
                 </div>

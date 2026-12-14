@@ -1,44 +1,39 @@
 "use client";
 
-import { ReactNode, useState, useEffect } from 'react';
+import { ReactNode, useState, useEffect, useCallback } from 'react';
 import { EventProvider, EventConfig } from '@/context/EventContext';
 import { PromoBanner } from '@/components/PromoBanner';
 
-// Default config while loading
 const defaultConfig: EventConfig = {
     events: [],
     defaultTheme: {
-        primaryColor: "#1a1a2e",
-        accentColor: "#c9a962"
-    }
+        primaryColor: '#8A6619',
+        accentColor: '#C59B27',
+    },
 };
 
 export function EventWrapper({ children }: { children: ReactNode }) {
     const [eventConfig, setEventConfig] = useState<EventConfig>(defaultConfig);
-    const [isLoading, setIsLoading] = useState(true);
 
-    useEffect(() => {
-        // Fetch events dynamically to ensure latest data
-        fetch('/api/events')
-            .then(res => res.json())
-            .then(data => {
-                console.log('📅 Loaded events:', data);
+    const refreshEvents = useCallback(async () => {
+        try {
+            const res = await fetch('/api/events', { cache: 'no-store' });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && Array.isArray(data.events)) {
                 setEventConfig(data);
-                setIsLoading(false);
-            })
-            .catch(err => {
-                console.error('Failed to load events:', err);
-                setIsLoading(false);
-            });
+            }
+        } catch (err) {
+            console.error('Failed to load events:', err);
+        }
     }, []);
 
-    if (isLoading) {
-        // Return children without event features while loading
-        return <>{children}</>;
-    }
+    useEffect(() => {
+        refreshEvents();
+    }, [refreshEvents]);
 
     return (
-        <EventProvider eventConfig={eventConfig}>
+        <EventProvider eventConfig={eventConfig} refreshEvents={refreshEvents}>
             <PromoBanner />
             {children}
         </EventProvider>
