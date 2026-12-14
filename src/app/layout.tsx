@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer';
 import { cn } from '@/lib/utils';
 import { CartProvider } from '@/context/CartContext';
 import { CatalogProvider } from '@/context/CatalogContext';
+import { AuthProvider } from '@/context/AuthContext';
 import { CartDrawer } from '@/components/CartDrawer';
 import { MobileNav } from '@/components/MobileNav';
 import { EventWrapper } from '@/components/EventWrapper';
@@ -70,17 +71,19 @@ export default function RootLayout({
                 )}
             >
                 <CatalogProvider>
-                    <CartProvider>
-                        <EventWrapper>
-                            <Navbar />
-                            <CartDrawer />
-                            <MobileNav />
-                            <main className="flex-grow pb-20 md:pb-0">
-                                {children}
-                            </main>
-                            <Footer />
-                        </EventWrapper>
-                    </CartProvider>
+                    <AuthProvider>
+                        <CartProvider>
+                            <EventWrapper>
+                                <Navbar />
+                                <CartDrawer />
+                                <MobileNav />
+                                <main className="flex-grow pb-20 md:pb-0">
+                                    {children}
+                                </main>
+                                <Footer />
+                            </EventWrapper>
+                        </CartProvider>
+                    </AuthProvider>
                 </CatalogProvider>
             </body>
         </html>

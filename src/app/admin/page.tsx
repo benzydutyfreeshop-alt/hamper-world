@@ -12,6 +12,7 @@ import {
     Wand2,
     Sparkles,
     Search,
+    PackageCheck,
 } from 'lucide-react';
 import { useCatalog } from '@/context/CatalogContext';
 import { Product, StoreCategory, StoreOccasion } from '@/types/products';
@@ -22,8 +23,10 @@ import { CategoryOccasionManager } from '@/components/admin/CategoryOccasionMana
 import { WorkshopManager } from '@/components/admin/WorkshopManager';
 import { PromoEventsManager } from '@/components/admin/PromoEventsManager';
 import { StoriesManager } from '@/components/admin/StoriesManager';
+import { OrdersManager } from '@/components/admin/OrdersManager';
+import { useAuth } from '@/context/AuthContext';
 
-type StudioTab = 'products' | 'rentals' | 'stories' | 'categories' | 'workshop' | 'events';
+type StudioTab = 'products' | 'rentals' | 'orders' | 'stories' | 'categories' | 'workshop' | 'events';
 
 export default function AdminPage() {
     const {
@@ -57,11 +60,13 @@ export default function AdminPage() {
     const [editingItem, setEditingItem] = useState<Product | null>(null);
     const [modalDefaultType, setModalDefaultType] = useState<'shop' | 'rental'>('shop');
 
+    const { isAdmin } = useAuth();
+
     useEffect(() => {
-        if (sessionStorage.getItem('admin_authenticated') === 'true') {
+        if (sessionStorage.getItem('admin_authenticated') === 'true' || isAdmin) {
             setIsAuthenticated(true);
         }
-    }, []);
+    }, [isAdmin]);
 
     const notify = (msg: string) => {
         setStatusBanner(msg);
@@ -310,6 +315,7 @@ export default function AdminPage() {
                     {[
                         { id: 'products' as const, label: `Products (${shopProducts.length})` },
                         { id: 'rentals' as const, label: `Event Rentals (${rentalItems.length})` },
+                        { id: 'orders' as const, label: 'Orders' },
                         { id: 'stories' as const, label: `Stories (${stories.length})` },
                         { id: 'categories' as const, label: 'Categories & Occasions' },
                         { id: 'workshop' as const, label: `Workshop (${boxes.length + fillers.length})` },
@@ -564,6 +570,9 @@ export default function AdminPage() {
 
                 {/* TAB 5: PROMO EVENTS */}
                 {activeTab === 'events' && <PromoEventsManager />}
+
+                {/* TAB 6: CUSTOMER ORDERS & RENTALS */}
+                {activeTab === 'orders' && <OrdersManager />}
             </main>
 
             {/* Mobile Sticky Studio Action Bar */}
@@ -590,8 +599,18 @@ export default function AdminPage() {
                 </button>
                 <button
                     type="button"
+                    onClick={() => setActiveTab('orders')}
+                    className={`flex flex-col items-center gap-0.5 text-[11px] ${
+                        activeTab === 'orders' ? 'text-brand-primary font-semibold' : 'text-neutral-400'
+                    }`}
+                >
+                    <PackageCheck className="w-4 h-4" />
+                    <span>Orders</span>
+                </button>
+                <button
+                    type="button"
                     onClick={() => openNewModal(activeTab === 'rentals' ? 'rental' : 'shop')}
-                    className="px-4 py-2 rounded-full bg-brand-accent text-white text-xs font-semibold shadow-sm inline-flex items-center gap-1"
+                    className="px-3.5 py-2 rounded-full bg-brand-accent text-white text-xs font-semibold shadow-sm inline-flex items-center gap-1"
                 >
                     <Plus className="w-3.5 h-3.5" />
                     Add

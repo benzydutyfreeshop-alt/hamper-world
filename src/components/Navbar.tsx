@@ -1,11 +1,56 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingBag, Menu, X } from 'lucide-react';
+import { ShoppingBag, Menu, X, User } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { useAuth } from '@/context/AuthContext';
 import { useState } from 'react';
 import { SearchBar } from './SearchBar';
 import Image from 'next/image';
+
+function AccountNavLink({ mobile = false, onClick }: { mobile?: boolean; onClick?: () => void }) {
+    const { user, profile, authLoading } = useAuth();
+    const displayName = profile?.fullName?.trim().split(' ')[0]
+        || user?.email?.split('@')[0]
+        || 'Account';
+
+    if (mobile) {
+        return (
+            <Link
+                href="/account"
+                className="px-6 py-3 text-neutral-800 hover:bg-brand-soft font-medium flex items-center justify-between"
+                onClick={onClick}
+            >
+                <span className="flex items-center gap-2">
+                    <User className="w-4 h-4 text-[#8A6619]" />
+                    {user ? `My Account (${displayName})` : 'Sign In / My Orders'}
+                </span>
+                {user && (
+                    <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF6EC] text-[#8A6619] border border-[#EADEC2]">
+                        Signed In
+                    </span>
+                )}
+            </Link>
+        );
+    }
+
+    return (
+        <Link
+            href="/account"
+            title={user ? `Signed in as ${user.email}` : 'Sign in or track orders'}
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
+                user
+                    ? 'bg-[#FAF6EC] border-[#C59B27]/50 text-[#8A6619] hover:bg-[#F3E9CE]'
+                    : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#C59B27] hover:text-[#8A6619]'
+            }`}
+        >
+            <User className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline max-w-[90px] truncate">
+                {authLoading ? 'Account' : user ? displayName : 'Sign In'}
+            </span>
+        </Link>
+    );
+}
 
 export function Navbar() {
     const { openCart, totalItems } = useCart();
@@ -59,7 +104,8 @@ export function Navbar() {
                     </div>
 
                     {/* Actions */}
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2 sm:gap-3">
+                        <AccountNavLink />
 
                         <button
                             onClick={openCart}
@@ -140,6 +186,7 @@ export function Navbar() {
                     >
                         Contact
                     </Link>
+                    <AccountNavLink mobile onClick={() => setIsMobileMenuOpen(false)} />
                     <div className="px-6 pt-4 mt-2 border-t border-gray-100">
                         <button
                             onClick={handleInquiry}

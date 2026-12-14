@@ -1,8 +1,9 @@
 "use client";
 
 import { useCart } from "@/context/CartContext";
-import { X, ShoppingBag, MessageCircle, Minus, Plus } from "lucide-react";
+import { X, ShoppingBag, MessageCircle, Minus, Plus, ArrowRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export function CartDrawer() {
@@ -125,20 +126,28 @@ export function CartDrawer() {
 
                 {/* Footer */}
                 {items.length > 0 && (
-                    <div className="p-6 border-t border-gray-100 bg-gray-50/50">
-                        <div className="flex items-center justify-between mb-6">
-                            <span className="text-sm uppercase tracking-widest text-gray-500">Total Estimate</span>
-                            <span className="text-2xl font-serif text-brand-primary">₹{totalPrice.toFixed(2)}</span>
+                    <div className="p-6 border-t border-[#EADEC2] bg-[#FAF6EC]/60 space-y-3">
+                        <div className="flex items-center justify-between mb-3">
+                            <span className="text-xs uppercase tracking-widest text-neutral-500 font-semibold">Total Estimate</span>
+                            <span className="text-2xl font-serif text-[#8A6619] font-semibold">₹{totalPrice.toFixed(2)}</span>
                         </div>
+                        <Link
+                            href="/checkout"
+                            onClick={closeCart}
+                            className="w-full bg-[#8A6619] text-white py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 hover:bg-[#725312] transition-colors font-semibold text-sm tracking-wide shadow-sm"
+                        >
+                            <span>Proceed to Checkout & Track Order</span>
+                            <ArrowRight className="w-4 h-4" />
+                        </Link>
                         <button
                             onClick={handleWhatsApp}
-                            className="w-full bg-[#25D366] text-white py-4 px-6 rounded-sm flex items-center justify-center gap-2 hover:bg-[#20bd5a] transition-colors font-medium tracking-wide shadow-lg"
+                            className="w-full bg-white border border-[#25D366]/50 text-[#128C7E] py-3 px-6 rounded-xl flex items-center justify-center gap-2 hover:bg-[#25D366]/10 transition-colors font-medium text-sm tracking-wide"
                         >
-                            <MessageCircle className="w-5 h-5" />
-                            Inquire via WhatsApp
+                            <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                            Quick Inquire via WhatsApp
                         </button>
-                        <p className="text-xs text-center mt-3 text-gray-400">
-                            No payment required. We will confirm availability via chat.
+                        <p className="text-[11px] text-center pt-1 text-neutral-500">
+                            Checkout saves your order ID for live 4-step tracking. No online payment required.
                         </p>
                     </div>
                 )}
