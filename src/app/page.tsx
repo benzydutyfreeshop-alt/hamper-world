@@ -1,6 +1,6 @@
 import { MinimalistHighlights } from '@/components/MinimalistHighlights';
 import { Hero } from '@/components/Hero';
-import { CategoryShowcase } from '@/components/CategoryShowcase';
+// import { CategoryShowcase } from '@/components/CategoryShowcase';
 import { EventPicks } from '@/components/EventPicks';
 import { ValentineCategoryGrid } from '@/components/ValentineCategoryGrid';
 import { PriceBundleFilter } from '@/components/PriceBundleFilter';
@@ -13,9 +13,10 @@ export default function Home() {
             <EventPicks />
             <PriceBundleFilter />
             <Hero />
-            <div id="collection">
+            {/* Curated Collections section temporarily hidden */}
+            {/* <div id="collection">
                 <CategoryShowcase />
-            </div>
+            </div> */}
         </div>
     );
 }

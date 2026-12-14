@@ -6,10 +6,10 @@ export function Footer() {
     return (
         <footer className="bg-brand-dark text-white/90">
             <div className="container mx-auto px-4 py-16">
-                <div className="grid grid-cols-1 gap-12 md:grid-cols-4 lg:gap-8">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:gap-8">
 
                     {/* Brand Column */}
-                    <div className="col-span-1 md:col-span-2">
+                    <div className="col-span-2">
                         <div className="flex items-center gap-4 mb-6 group">
                             <div className="relative flex items-center justify-center w-16 h-16 bg-white rounded-full overflow-hidden shadow-lg border border-brand-accent/20 transition-transform duration-300 group-hover:scale-105">
                                 <Image
@@ -30,11 +30,11 @@ export function Footer() {
                     </div>
 
                     {/* Quick Links */}
-                    <div className="col-span-1">
-                        <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-brand-accent">
+                    <div className="col-span-1 min-w-0">
+                        <h4 className="mb-4 sm:mb-6 text-xs font-bold uppercase tracking-widest text-brand-accent">
                             Explore
                         </h4>
-                        <ul className="space-y-4 text-sm text-white/60">
+                        <ul className="space-y-3 sm:space-y-4 text-sm text-white/60">
                             <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
                             <li><Link href="/#collection" className="hover:text-white transition-colors">Collection</Link></li>
                             <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
@@ -43,17 +43,17 @@ export function Footer() {
                     </div>
 
                     {/* Contact */}
-                    <div className="col-span-1">
-                        <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-brand-accent">
+                    <div className="col-span-1 min-w-0">
+                        <h4 className="mb-4 sm:mb-6 text-xs font-bold uppercase tracking-widest text-brand-accent">
                             Connect
                         </h4>
-                        <div className="mb-6 flex space-x-4">
+                        <div className="mb-4 sm:mb-6 flex space-x-4">
                             <a href="https://www.instagram.com/hamper.world_" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-brand-accent transition-colors"><Instagram className="w-5 h-5" /></a>
                         </div>
-                        <a href="tel:+919526689880" className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors mb-2">
+                        <a href="tel:+919526689880" className="flex items-center gap-2 text-xs sm:text-sm text-white/60 hover:text-white transition-colors mb-2">
                             +91 9526689880
                         </a>
-                        <a href="mailto:benzydutyfreeshop@gmail.com" className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors">
+                        <a href="mailto:benzydutyfreeshop@gmail.com" className="block text-xs sm:text-sm text-white/60 hover:text-white transition-colors break-all">
                             benzydutyfreeshop@gmail.com
                         </a>
                     </div>
