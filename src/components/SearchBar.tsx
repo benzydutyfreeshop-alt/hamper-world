@@ -56,7 +56,7 @@ export function SearchBar() {
     const handleSearchSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (query.trim().length > 0) {
-            router.push(`/search?q=${encodeURIComponent(query)}`);
+            router.push(`/products?q=${encodeURIComponent(query)}`);
             setIsOpen(false);
             setQuery('');
         }
@@ -128,7 +128,7 @@ export function SearchBar() {
                             {/* See All Results Link */}
                             {results.length >= 8 && (
                                 <Link
-                                    href={`/search?q=${encodeURIComponent(query)}`}
+                                    href={`/products?q=${encodeURIComponent(query)}`}
                                     onClick={() => { setIsOpen(false); setQuery(''); }}
                                     className="block px-4 py-3 text-center text-sm font-medium text-brand-accent hover:bg-brand-light/50 border-t border-gray-50 mt-1"
                                 >

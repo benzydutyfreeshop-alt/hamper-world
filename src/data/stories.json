@@ -2,7 +2,7 @@
   "settings": {
     "instagramUrl": "https://www.instagram.com/hamper.world_?dmpr=MTliMjNlZXkwZHZrYg==",
     "instagramLabel": "hamper.world_",
-    "afterSeenMode": "remove",
+    "afterSeenMode": "unring",
     "slideDurationSec": 4
   },
   "stories": [

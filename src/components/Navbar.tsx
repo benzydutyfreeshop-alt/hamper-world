@@ -49,7 +49,7 @@ export function Navbar() {
                         <Link href="/" className="hover:text-brand-primary transition-colors">Home</Link>
                         <Link href="/rentals" className="hover:text-brand-primary transition-colors">Rentals</Link>
                         <Link href="/workshop" className="hover:text-brand-primary transition-colors">Workshop</Link>
-                        <Link href="/collection/all" className="hover:text-brand-primary transition-colors">Catalog</Link>
+                        <Link href="/products" className="hover:text-brand-primary transition-colors">Products</Link>
                         <Link href="/contact" className="hover:text-brand-primary transition-colors">Contact</Link>
                     </div>
 
@@ -120,11 +120,11 @@ export function Navbar() {
                         Hamper Workshop
                     </Link>
                     <Link
-                        href="/collection/all"
+                        href="/products"
                         className="px-6 py-3 text-neutral-800 hover:bg-brand-soft font-medium"
                         onClick={() => setIsMobileMenuOpen(false)}
                     >
-                        Full Catalog
+                        Products
                     </Link>
                     <Link
                         href="/about"

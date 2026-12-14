@@ -126,10 +126,10 @@ export function MinimalistHighlights() {
                                     className="flex flex-col items-center gap-1.5 shrink-0 group focus:outline-none"
                                 >
                                     <div
-                                        className={`p-[2px] rounded-full transition-transform duration-200 group-hover:scale-105 ${
+                                        className={`rounded-full transition-all duration-200 group-hover:scale-105 ${
                                             seen
-                                                ? 'bg-neutral-200'
-                                                : 'bg-gradient-to-tr from-[#C59B27] via-[#E5C158] to-[#8A6619]'
+                                                ? 'p-[2px] bg-transparent border border-neutral-200'
+                                                : 'p-[2px] bg-gradient-to-tr from-[#C59B27] via-[#E5C158] to-[#8A6619]'
                                         }`}
                                     >
                                         <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-white p-[2px] overflow-hidden">

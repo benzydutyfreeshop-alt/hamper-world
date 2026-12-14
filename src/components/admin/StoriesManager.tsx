@@ -243,8 +243,8 @@ export function StoriesManager({
                         }
                         className="w-full px-3 py-2 rounded-xl border border-neutral-200 bg-white"
                     >
-                        <option value="remove">Remove circle after seeing</option>
-                        <option value="unring">Remove gold ring (keep circle muted)</option>
+                        <option value="unring">Remove gold ring (keep circle visible)</option>
+                        <option value="remove">Hide circle completely after seeing</option>
                     </select>
                 </div>
             </div>
